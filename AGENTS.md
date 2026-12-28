@@ -1,6 +1,15 @@
 <laravel-boost-guidelines>
 # Laravel Application
 
+## Repository Change Confirmation
+
+Before making any repository changes, the agent must ask the user for confirmation. This includes editing files, creating commits, and pushing changes to a remote repository. Read-only actions such as reading files, checking Git status, and inspecting logs do not require confirmation.
+
+## Repository Information
+
+- GitHub repository: https://github.com/waroengaisha-maker/marketplace-analytic
+- Primary development branch: `development`
+
 This repository contains a Laravel application. Complete the following setup before working on the user's request.
 
 ## Prerequisites
