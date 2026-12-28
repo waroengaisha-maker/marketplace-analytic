@@ -10,6 +10,14 @@ Before making any repository changes, the agent must ask the user for confirmati
 - GitHub repository: https://github.com/waroengaisha-maker/marketplace-analytic
 - Primary development branch: `development`
 
+## Post-Push User Guidance
+
+After every successful push to the repository, provide the user with the Git command needed to retrieve the pushed changes, at minimum:
+
+```bash
+git pull --ff-only origin development
+```
+
 This repository contains a Laravel application. Complete the following setup before working on the user's request.
 
 ## Prerequisites
