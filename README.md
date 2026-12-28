@@ -166,6 +166,18 @@ composer install
 ./vendor/bin/sail npm run build
 ```
 
+Untuk development dengan hot reload, jalankan Vite di terminal terpisah dan biarkan prosesnya tetap aktif:
+
+```bash
+./vendor/bin/sail npm run dev -- --host 0.0.0.0
+```
+
+Jika Vite tidak dijalankan, gunakan build asset production/development sebelum membuka aplikasi:
+
+```bash
+./vendor/bin/sail npm run build
+```
+
 Jika dependency Composer belum dapat di-install karena PHP/Composer belum tersedia di host, jalankan Composer melalui container Sail setelah container aktif:
 
 ```bash
