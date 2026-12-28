@@ -152,6 +152,44 @@ Jika menggunakan Laravel Sail wrapper:
 ./vendor/bin/sail up -d
 ```
 
+### Laravel Sail quick start
+
+Pastikan Docker Desktop/engine sudah berjalan, lalu dari root project jalankan:
+
+```bash
+cp .env.example .env
+composer install
+./vendor/bin/sail up -d
+./vendor/bin/sail artisan key:generate
+./vendor/bin/sail artisan migrate
+./vendor/bin/sail npm install
+./vendor/bin/sail npm run build
+```
+
+Jika dependency Composer belum dapat di-install karena PHP/Composer belum tersedia di host, jalankan Composer melalui container Sail setelah container aktif:
+
+```bash
+./vendor/bin/sail composer install
+```
+
+Perintah yang umum digunakan:
+
+```bash
+./vendor/bin/sail ps
+./vendor/bin/sail logs -f laravel.test
+./vendor/bin/sail artisan test
+./vendor/bin/sail npm run dev
+./vendor/bin/sail down
+```
+
+Setelah container aktif, aplikasi tersedia di `http://localhost:8080`, Vite di `http://localhost:5173`, dan Adminer di `http://localhost:8081`.
+
+Untuk menjalankan command di container tanpa Sail wrapper, gunakan `docker compose` dengan service yang sesuai. Nama service dapat diperiksa dengan:
+
+```bash
+./vendor/bin/sail config --services
+```
+
 Perintah Artisan:
 
 ```bash
