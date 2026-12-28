@@ -1,0 +1,12 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "wsl.exe",
+            "args": [
+                "bash",
+                "-lc",
+                "cd \"$(git rev-parse --show-toplevel)\" && php artisan boost:mcp"
+            ]
+        }
+    }
+}

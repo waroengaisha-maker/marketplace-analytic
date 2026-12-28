@@ -1,0 +1,12 @@
+[Unit]
+Description=Marketplace Analytics server status snapshot
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=warungaisha
+WorkingDirectory=/home/warungaisha/Dev/Projects/marketplace-analytic
+Environment=HOME=/home/warungaisha
+Environment=MARKETPLACE_ANALYTICS_PROJECT_DIR=/home/warungaisha/Dev/Projects/marketplace-analytic
+ExecStart=/usr/local/libexec/marketplace-analytics-server-status
