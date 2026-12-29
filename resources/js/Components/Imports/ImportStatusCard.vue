@@ -488,6 +488,14 @@ const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisi
                 <span>{{ props.operation.error || 'Import gagal diproses.' }}</span>
             </div>
 
+            <div
+                v-if="isSummaryRevealed && isCompleted"
+                class="flex items-center justify-center gap-2 text-center text-sm font-medium text-green-500"
+            >
+                <i class="pi pi-check-circle" aria-hidden="true"></i>
+                <span>Import selesai.</span>
+            </div>
+
             <Transition name="import-summary">
                 <div
                     v-if="summaryVisible && isTimelineFinished && !isOptimisticFailure"
