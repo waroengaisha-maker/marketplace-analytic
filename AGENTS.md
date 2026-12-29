@@ -18,6 +18,18 @@ After every successful push to the repository, provide the user with the Git com
 git pull --ff-only origin development
 ```
 
+## Repository Workflow
+
+1. The agent reads and changes the repository from the available checkout.
+2. The agent asks the user for confirmation before making repository changes.
+3. After approval, the agent creates a commit and pushes it to the `development` branch.
+4. The user retrieves the changes in WSL with:
+
+```bash
+cd ~/projects/marketplace-analytics
+git pull --ff-only origin development
+```
+
 This repository contains a Laravel application. Complete the following setup before working on the user's request.
 
 ## Prerequisites
