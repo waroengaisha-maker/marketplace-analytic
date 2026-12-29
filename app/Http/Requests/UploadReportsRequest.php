@@ -63,6 +63,8 @@ class UploadReportsRequest extends FormRequest
                 continue;
             }
 
+            $reportLabel = $field === 'order_report' ? 'Laporan Order' : 'Laporan Income';
+
             try {
                 $reader = IOFactory::createReaderForFile($this->file($field)->getRealPath());
                 $reader->setReadDataOnly(true);
@@ -71,7 +73,7 @@ class UploadReportsRequest extends FormRequest
                 $sheet = $spreadsheet->getSheetByName($definition['sheet']);
 
                 if ($sheet === null) {
-                    $this->failedValidationMessage($field, "Sheet `{$definition['sheet']}` tidak ditemukan.");
+                    $this->failedValidationMessage($field, "{$reportLabel}: sheet `{$definition['sheet']}` tidak ditemukan. Pastikan file yang dipilih adalah {$reportLabel}.");
                 }
 
                 $headers = array_map(
@@ -89,10 +91,10 @@ class UploadReportsRequest extends FormRequest
                         $missing,
                     );
 
-                    $this->failedValidationMessage($field, 'Kolom wajib tidak ditemukan: '.implode(', ', $missingLabels).'.');
+                    $this->failedValidationMessage($field, "{$reportLabel}: kolom wajib tidak ditemukan: ".implode(', ', $missingLabels).'.');
                 }
             } catch (Throwable) {
-                $this->failedValidationMessage($field, 'File tidak dapat dibaca sebagai laporan Excel yang valid.');
+                $this->failedValidationMessage($field, "{$reportLabel}: file tidak dapat dibaca sebagai laporan Excel yang valid.");
             }
         }
     }
