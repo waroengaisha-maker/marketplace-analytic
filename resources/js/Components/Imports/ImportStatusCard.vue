@@ -506,7 +506,7 @@ const formatDateRange = (from?: string | null, to?: string | null) => {
 
             <div
                 v-if="isSummaryRevealed && isFailed"
-                class="flex items-center justify-center gap-2 text-center text-sm font-medium text-red-500"
+                class="flex min-h-10 items-center justify-center gap-2 text-center text-base font-medium text-red-500"
             >
                 <i class="pi pi-times-circle" aria-hidden="true"></i>
                 <span>{{ props.operation.error || 'Import failed to process.' }}</span>
