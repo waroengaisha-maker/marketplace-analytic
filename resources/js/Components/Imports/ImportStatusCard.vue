@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import Button from 'primevue/button'
-import Skeleton from 'primevue/skeleton'
+import ProgressSpinner from 'primevue/progressspinner'
 import Step from 'primevue/step'
 import StepList from 'primevue/steplist'
 import Stepper from 'primevue/stepper'
@@ -467,26 +467,14 @@ const statusMessage = computed(() => {
 
             <div
                 v-if="!summaryVisible && !isOptimisticFailure"
-                class="import-summary import-summary--skeleton"
-                aria-hidden="true"
+                class="import-processing-state"
             >
-                <div class="import-summary__item">
-                    <Skeleton shape="circle" size="2.75rem" />
-                    <div class="import-summary__skeleton-content">
-                        <Skeleton width="4rem" height="0.7rem" />
-                        <Skeleton width="3rem" height="1.35rem" />
-                    </div>
-                </div>
-
-                <div class="import-summary__divider" aria-hidden="true"></div>
-
-                <div class="import-summary__item">
-                    <Skeleton shape="circle" size="2.75rem" />
-                    <div class="import-summary__skeleton-content">
-                        <Skeleton width="4rem" height="0.7rem" />
-                        <Skeleton width="3rem" height="1.35rem" />
-                    </div>
-                </div>
+                <ProgressSpinner
+                    style="width: 2rem; height: 2rem"
+                    stroke-width="6"
+                    aria-label="Import sedang diproses"
+                />
+                <span>Menunggu hasil import...</span>
             </div>
 
             <Transition name="import-summary">
@@ -519,15 +507,8 @@ const statusMessage = computed(() => {
             </Transition>
 
             <div class="flex justify-end pt-2">
-                <Skeleton
-                    v-if="!isSummaryRevealed"
-                    width="5.5rem"
-                    height="2.5rem"
-                    border-radius="0.5rem"
-                    aria-hidden="true"
-                />
                 <Button
-                    v-else
+                    v-if="isSummaryRevealed"
                     type="button"
                     label="Tutup"
                     :icon="isCompleted ? 'pi pi-check' : 'pi pi-times'"
@@ -547,6 +528,18 @@ const statusMessage = computed(() => {
     background: var(--p-card-background);
     padding: 1.25rem;
     box-shadow: 0 2px 8px color-mix(in srgb, var(--p-surface-900) 8%, transparent);
+}
+
+.import-processing-state {
+    display: flex;
+    min-height: 5rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    border-radius: 0.75rem;
+    background: var(--p-surface-50);
+    color: var(--p-text-muted-color);
+    font-size: 0.875rem;
 }
 
 .import-timeline {
