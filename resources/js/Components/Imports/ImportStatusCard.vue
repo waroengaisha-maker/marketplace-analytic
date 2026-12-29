@@ -309,14 +309,20 @@ const isTransferInProgress = computed(() => timelinePhase.value === 'uploaded' &
 const timelineSteps = computed(() => [
     {
         key: 'upload',
-        label: isUploading.value ? 'Uploading ...' : 'Uploaded',
-        active: isUploading.value,
-        achieved: isUploaded.value,
-        failed: false,
+        label: isOptimisticFailure.value
+            ? 'Rejected'
+            : isUploading.value
+                ? 'Uploading ...'
+                : 'Uploaded',
+        active: isUploading.value && !isOptimisticFailure.value,
+        achieved: isUploaded.value && !isOptimisticFailure.value,
+        failed: isOptimisticFailure.value,
     },
     {
         key: 'processing',
-        label: isProcessing.value
+        label: isOptimisticFailure.value
+            ? 'Not processed'
+            : isProcessing.value
             ? 'Processing ...'
             : isCompleted.value
                 ? 'Successful'
@@ -325,7 +331,7 @@ const timelineSteps = computed(() => [
                     : 'Processing',
         active: isProcessing.value,
         achieved: isCompleted.value,
-        failed: isFailed.value,
+        failed: isFailed.value && !isOptimisticFailure.value,
     },
 ])
 
