@@ -503,7 +503,7 @@ const formatDateRange = (from?: string | null, to?: string | null) => from && to
 
             <Transition name="import-summary">
                 <div
-                    v-if="summaryVisible && isTimelineFinished && !isOptimisticFailure"
+                    v-if="summaryVisible && isTimelineFinished && isCompleted"
                     class="import-summary"
                 >
                     <div class="import-summary__item">

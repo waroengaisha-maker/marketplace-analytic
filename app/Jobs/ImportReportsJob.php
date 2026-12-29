@@ -77,7 +77,7 @@ class ImportReportsJob implements ShouldBeUnique, ShouldQueue
 
             $operation->update([
                 'status' => 'failed',
-                'error_message' => 'Laporan gagal diproses. Silakan coba lagi atau hubungi administrator.',
+                'error_message' => 'The report import failed. Please try again or contact an administrator.',
             ]);
             $operation->refresh();
             $this->broadcastStatus($operation);
@@ -100,7 +100,7 @@ class ImportReportsJob implements ShouldBeUnique, ShouldQueue
 
         $operation->update([
             'status' => 'failed',
-            'error_message' => 'Laporan gagal diproses. Silakan coba lagi atau hubungi administrator.',
+            'error_message' => 'The report import failed. Please try again or contact an administrator.',
         ]);
         $operation->refresh();
 
