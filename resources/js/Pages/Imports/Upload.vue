@@ -4,7 +4,7 @@ import { useEcho } from '@laravel/echo-vue'
 import { Head, useForm, usePage } from '@inertiajs/vue3'
 import Button from 'primevue/button'
 import Card from 'primevue/card'
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import AppAlert from '../../Components/AppAlert.vue'
 import FeedbackMessage from '../../Components/FeedbackMessage.vue'
 import ImportStatusCard from '../../Components/Imports/ImportStatusCard.vue'
@@ -28,6 +28,7 @@ const trackedOperationId = ref<number | null>(page.props.flash?.import_operation
 const optimisticOperationId = 0
 
 const selectedCount = computed(() => Number(!!form.order_report) + Number(!!form.income_report))
+const isImportBusy = computed(() => form.processing || ['queued', 'processing'].includes(importStatus.value?.status ?? ''))
 const submitLabel = computed(() => {
     if (form.processing) return 'Mengimpor...'
     if (selectedCount.value === 2) return 'Upload Semua'
@@ -71,6 +72,19 @@ function resetSelectedFiles() {
 
     if (orderFileInput.value) orderFileInput.value.value = ''
     if (incomeFileInput.value) incomeFileInput.value.value = ''
+}
+
+function preventNavigationDuringImport(event: MouseEvent) {
+    if (!isImportBusy.value) return
+
+    const target = event.target
+    if (!(target instanceof Element)) return
+
+    const link = target.closest('a')
+    if (link && !link.closest('.p-dialog')) {
+        event.preventDefault()
+        event.stopPropagation()
+    }
 }
 
 function submit() {
@@ -175,11 +189,19 @@ watch(
     },
     { immediate: true },
 )
+
+onMounted(() => {
+    document.addEventListener('click', preventNavigationDuringImport, true)
+})
+
+onBeforeUnmount(() => {
+    document.removeEventListener('click', preventNavigationDuringImport, true)
+})
 </script>
 
 <template>
     <Head title="Upload Files" />
-    <div class="flex w-full min-w-0 flex-col gap-6">
+    <div class="flex w-full min-w-0 flex-col gap-6" :aria-busy="isImportBusy">
         <PageHeader
             section="Imports"
             title="Upload Laporan"
