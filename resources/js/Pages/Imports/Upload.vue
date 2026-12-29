@@ -214,7 +214,7 @@ onBeforeUnmount(() => {
                 <Button
                     type="button"
                     icon="pi pi-question-circle"
-                    label="How to export files"
+                    label="How to get the files"
                     severity="secondary"
                     outlined
                     @click="exportGuideVisible = true"
@@ -226,7 +226,7 @@ onBeforeUnmount(() => {
         <Dialog
             v-model:visible="exportGuideVisible"
             modal
-            header="How to export files"
+            header="How to get the files"
             :style="{ width: 'min(640px, calc(100vw - 2rem))' }"
         >
             <div class="flex flex-col gap-5 text-sm">
