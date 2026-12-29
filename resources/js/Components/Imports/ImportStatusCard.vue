@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import Button from 'primevue/button'
-import Dialog from 'primevue/dialog'
 import Skeleton from 'primevue/skeleton'
 
 type ImportStatus = 'queued' | 'processing' | 'completed' | 'failed'
@@ -349,16 +348,7 @@ const statusMessage = computed(() => {
 </script>
 
 <template>
-    <Dialog
-        :visible="true"
-        modal
-        :closable="false"
-        :dismissable-mask="false"
-        :close-on-escape="false"
-        :draggable="false"
-        :style="{ width: 'min(720px, calc(100vw - 2rem))' }"
-        aria-label="File Upload"
-    >
+    <div class="import-status-card">
         <div
             role="status"
             aria-live="polite"
@@ -509,29 +499,37 @@ const statusMessage = computed(() => {
                 </div>
             </Transition>
 
+            <div class="flex justify-end pt-2">
+                <Skeleton
+                    v-if="!isSummaryRevealed"
+                    width="5.5rem"
+                    height="2.5rem"
+                    border-radius="0.5rem"
+                    aria-hidden="true"
+                />
+                <Button
+                    v-else
+                    type="button"
+                    label="Tutup"
+                    :icon="isCompleted ? 'pi pi-check' : 'pi pi-times'"
+                    :severity="isCompleted ? 'success' : 'secondary'"
+                    @click="emit('dismiss')"
+                />
+            </div>
         </div>
-
-        <template #footer>
-            <Skeleton
-                v-if="!isSummaryRevealed"
-                width="5.5rem"
-                height="2.5rem"
-                border-radius="0.5rem"
-                aria-hidden="true"
-            />
-            <Button
-                v-else
-                type="button"
-                label="Close"
-                :icon="isCompleted ? 'pi pi-check' : 'pi pi-times'"
-                :severity="isCompleted ? 'success' : 'secondary'"
-                @click="emit('dismiss')"
-            />
-        </template>
-    </Dialog>
+    </div>
 </template>
 
 <style scoped>
+.import-status-card {
+    width: 100%;
+    border: 1px solid var(--p-surface-200);
+    border-radius: 0.75rem;
+    background: var(--p-card-background);
+    padding: 1.25rem;
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--p-surface-900) 8%, transparent);
+}
+
 .import-timeline {
     position: relative;
     width: 100%;
