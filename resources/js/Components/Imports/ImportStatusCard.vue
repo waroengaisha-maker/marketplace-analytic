@@ -812,7 +812,7 @@ const formatDateRange = (from?: string | null, to?: string | null) => {
     align-items: center;
     width: 100%;
     border-radius: 0.875rem;
-    background: var(--p-surface-50);
+    background: var(--p-content-background);
     padding: 1.25rem 1.5rem;
 }
 
@@ -856,7 +856,7 @@ const formatDateRange = (from?: string | null, to?: string | null) => {
 .import-summary__divider {
     width: 1px;
     height: 3rem;
-    background: var(--p-surface-300);
+    background: var(--p-content-border-color);
 }
 
 .import-summary--skeleton {
