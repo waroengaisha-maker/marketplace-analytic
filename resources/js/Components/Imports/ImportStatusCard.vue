@@ -314,8 +314,6 @@ const stepperValue = computed(() => {
 
     return '1'
 })
-const isCompletedStep = (step: number) => !isOptimisticFailure.value
-    && (Number(stepperValue.value) > step || (isCompleted.value && step === 3))
 const stepVisualState = (step: number) => {
     const currentStep = Number(stepperValue.value)
 
@@ -401,22 +399,18 @@ const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisi
         >
             <Stepper :value="stepperValue" linear class="mb-5 w-full">
                 <StepList>
-                    <Step value="1">
+                    <Step value="1" :class="`import-step--${stepVisualState(1)}`">
                         <span class="import-step-label" :class="`import-step-label--${stepVisualState(1)}`">
-                            <i v-if="isCompletedStep(1)" class="pi pi-check mr-1" aria-hidden="true"></i>
                             {{ stepLabel(1) }}
                         </span>
                     </Step>
-                    <Step value="2">
+                    <Step value="2" :class="`import-step--${stepVisualState(2)}`">
                         <span class="import-step-label" :class="`import-step-label--${stepVisualState(2)}`">
-                            <i v-if="isCompletedStep(2)" class="pi pi-check mr-1" aria-hidden="true"></i>
                             {{ stepLabel(2) }}
                         </span>
                     </Step>
-                    <Step value="3">
+                    <Step value="3" :class="`import-step--${stepVisualState(3)}`">
                         <span class="import-step-label" :class="`import-step-label--${stepVisualState(3)}`">
-                            <i v-if="isCompletedStep(3)" class="pi pi-check mr-1" aria-hidden="true"></i>
-                            <i v-else-if="stepVisualState(3) === 'failed'" class="pi pi-times mr-1" aria-hidden="true"></i>
                             {{ stepLabel(3) }}
                         </span>
                     </Step>
@@ -576,6 +570,28 @@ const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisi
 .import-step-label--pending {
     color: var(--p-text-muted-color);
     opacity: 0.75;
+}
+
+:deep(.import-step--completed .p-step-number) {
+    border-color: var(--p-green-500);
+    background: var(--p-green-500);
+    color: white;
+}
+
+:deep(.import-step--active .p-step-number) {
+    border-color: var(--p-primary-color);
+    color: var(--p-primary-color);
+}
+
+:deep(.import-step--failed .p-step-number) {
+    border-color: var(--p-red-500);
+    background: var(--p-red-500);
+    color: white;
+}
+
+:deep(.import-step--completed .import-step-label),
+:deep(.import-step--failed .import-step-label) {
+    opacity: 1;
 }
 
 @keyframes import-step-label-pulse {
