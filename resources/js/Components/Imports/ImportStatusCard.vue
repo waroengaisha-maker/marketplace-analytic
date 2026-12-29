@@ -345,16 +345,6 @@ const timelineSteps = computed(() => [
 ])
 
 const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisible.value)
-const statusMessage = computed(() => {
-    if (isFailed.value && isSummaryRevealed.value) {
-        return props.operation.error || 'Import gagal diproses.'
-    }
-
-    if (isUploading.value) return 'Memvalidasi file...'
-    if (isProcessing.value) return 'Mengimpor laporan...'
-
-    return isSummaryRevealed.value ? 'Import selesai.' : 'Menyiapkan import...'
-})
 </script>
 
 <template>
@@ -455,30 +445,12 @@ const statusMessage = computed(() => {
                 </div>
             </div>
 
-            <div class="flex items-center justify-center gap-2 text-center">
-                <i
-                    :class="
-                        isSummaryRevealed
-                            ? isCompleted
-                                ? 'pi pi-check-circle text-green-500'
-                                : 'pi pi-times-circle text-red-500'
-                            : 'pi pi-info-circle text-primary'
-                    "
-                    aria-hidden="true"
-                ></i>
-                <span
-                    class="max-w-xl text-sm font-medium"
-                    :class="isFailed && isSummaryRevealed ? 'text-red-500' : 'text-color'"
-                >
-                    {{ statusMessage }}
-                </span>
-            </div>
-
             <div
-                v-if="!summaryVisible && !isOptimisticFailure"
-                class="import-processing-state"
+                v-if="isSummaryRevealed && isFailed"
+                class="flex items-center justify-center gap-2 text-center text-sm font-medium text-red-500"
             >
-                <span>Import sedang diproses...</span>
+                <i class="pi pi-times-circle" aria-hidden="true"></i>
+                <span>{{ props.operation.error || 'Import gagal diproses.' }}</span>
             </div>
 
             <Transition name="import-summary">
@@ -532,18 +504,6 @@ const statusMessage = computed(() => {
     background: var(--p-card-background);
     padding: 1.25rem;
     box-shadow: 0 2px 8px color-mix(in srgb, var(--p-surface-900) 8%, transparent);
-}
-
-.import-processing-state {
-    display: flex;
-    min-height: 5rem;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    border-radius: 0.75rem;
-    background: var(--p-surface-50);
-    color: var(--p-text-muted-color);
-    font-size: 0.875rem;
 }
 
 .import-timeline {
