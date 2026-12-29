@@ -384,14 +384,14 @@ const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisi
         :dismissable-mask="false"
         :close-on-escape="false"
         :draggable="false"
-        :style="{ width: 'min(720px, calc(100vw - 2rem))' }"
+        :style="{ width: 'min(560px, calc(100vw - 2rem))' }"
         aria-label="Import laporan"
     >
         <div
             role="status"
             aria-live="polite"
             aria-atomic="true"
-            class="flex flex-col gap-7"
+            class="flex flex-col gap-5"
         >
             <Stepper :value="stepperValue" linear class="mb-5 w-full">
                 <StepList>
