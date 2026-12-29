@@ -138,12 +138,17 @@ const navigation = computed<NavigationSection[]>(() => {
 
 const currentUrl = computed(() => page.url)
 
-const isActive = (href: string) => {
-    if (href === '/') return currentUrl.value === '/'
-    if (href === '/imports') return currentUrl.value === '/imports'
+const activeNavigationHref = computed(() => {
+    const matches = navigation.value
+        .flatMap((section) => section.items)
+        .filter((item) => item.href === '/'
+            ? currentUrl.value === '/'
+            : currentUrl.value === item.href || currentUrl.value.startsWith(`${item.href}/`))
 
-    return currentUrl.value === href || currentUrl.value.startsWith(`${href}/`)
-}
+    return matches.sort((a, b) => b.href.length - a.href.length)[0]?.href ?? null
+})
+
+const isActive = (href: string) => activeNavigationHref.value === href
 
 const toggleMenu = () => {
     if (isDesktop()) {
