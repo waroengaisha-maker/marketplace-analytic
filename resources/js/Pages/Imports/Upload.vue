@@ -205,6 +205,7 @@ onBeforeUnmount(() => {
         <PageHeader
             section="Imports"
             title="Files"
+            description="Select Order or Income files to validate and import marketplace data."
         />
         <AppAlert type="error" :message="page.props.flash?.error" />
 
