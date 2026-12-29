@@ -228,7 +228,6 @@ onBeforeUnmount(() => {
             modal
             :closable="false"
             dismissable-mask
-            header="How to get the files"
             :style="{ width: 'min(640px, calc(100vw - 2rem))' }"
         >
             <div class="flex flex-col gap-5 text-sm">
