@@ -326,6 +326,29 @@ const stepVisualState = (step: number) => {
 
     return 'pending'
 }
+const stepLabel = (step: number) => {
+    const state = stepVisualState(step)
+
+    if (step === 1) {
+        if (state === 'active') return 'Validating ...'
+        if (state === 'completed') return 'Validated'
+        if (state === 'failed') return 'Validation failed'
+        return 'Validate'
+    }
+
+    if (step === 2) {
+        if (state === 'active') return 'Importing ...'
+        if (state === 'completed') return 'Imported'
+        if (state === 'failed') return 'Import failed'
+        return 'Import'
+    }
+
+    if (state === 'completed') return 'Finished'
+    if (state === 'failed') return 'Failed'
+    if (state === 'active') return 'Finishing ...'
+
+    return 'Finished'
+}
 
 const timelineSteps = computed(() => [
     {
@@ -381,20 +404,20 @@ const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisi
                     <Step value="1">
                         <span class="import-step-label" :class="`import-step-label--${stepVisualState(1)}`">
                             <i v-if="isCompletedStep(1)" class="pi pi-check mr-1" aria-hidden="true"></i>
-                            Validasi
+                            {{ stepLabel(1) }}
                         </span>
                     </Step>
                     <Step value="2">
                         <span class="import-step-label" :class="`import-step-label--${stepVisualState(2)}`">
                             <i v-if="isCompletedStep(2)" class="pi pi-check mr-1" aria-hidden="true"></i>
-                            Import
+                            {{ stepLabel(2) }}
                         </span>
                     </Step>
                     <Step value="3">
                         <span class="import-step-label" :class="`import-step-label--${stepVisualState(3)}`">
                             <i v-if="isCompletedStep(3)" class="pi pi-check mr-1" aria-hidden="true"></i>
                             <i v-else-if="stepVisualState(3) === 'failed'" class="pi pi-times mr-1" aria-hidden="true"></i>
-                            Selesai
+                            {{ stepLabel(3) }}
                         </span>
                     </Step>
                 </StepList>
