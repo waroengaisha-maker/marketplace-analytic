@@ -156,6 +156,12 @@ Jika menggunakan Laravel Sail wrapper:
 
 Pastikan Docker Desktop/engine sudah berjalan, lalu dari root project jalankan:
 
+Jika menggunakan PowerShell untuk membuka project di Debian/WSL:
+
+```powershell
+wsl -d Debian --cd /home/debian/projects/marketplace-analytics
+```
+
 ```bash
 cp .env.example .env
 composer install
