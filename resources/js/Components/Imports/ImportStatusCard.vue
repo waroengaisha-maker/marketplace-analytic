@@ -344,17 +344,15 @@ const progressMessage = computed(() => {
 const timelineItems = computed(() => {
     const files = props.fileTypes?.length ? props.fileTypes : ['Files']
     const items = files.flatMap((file) => [
-        { key: `${file}-validating`, label: `Validating ${file} File`, phase: 'validating', file },
-        { key: `${file}-validated`, label: `${file} File Validated`, phase: 'validated', file },
-        { key: `${file}-importing`, label: `Importing ${file} File`, phase: 'importing', file },
-        { key: `${file}-imported`, label: `${file} File Imported`, phase: 'imported', file },
+        { key: `${file}-validation`, phase: 'validation', file },
+        { key: `${file}-import`, phase: 'import', file },
     ])
-    items.push({ key: 'finished', label: 'Finished', phase: 'finished', file: null })
+    items.push({ key: 'finished', phase: 'finished', file: null })
 
     const activeIndex = props.operation.status === 'completed'
         ? items.length - 1
         : props.operation.status === 'processing'
-            ? Math.max(0, items.findIndex((item) => item.file?.toLowerCase() === props.operation.currentFile && item.phase === props.operation.currentPhase))
+            ? Math.max(0, items.findIndex((item) => item.file?.toLowerCase() === props.operation.currentFile && item.phase === 'import'))
             : 0
 
     return items.map((item, index) => {
@@ -362,7 +360,14 @@ const timelineItems = computed(() => {
         if (props.operation.status === 'failed' && item.file?.toLowerCase() === props.operation.currentFile && index >= activeIndex) state = 'failed'
 
         if (item.phase === 'finished' && props.operation.status === 'completed') state = 'completed'
-        return { ...item, state }
+        const label = item.phase === 'finished'
+            ? 'Finished'
+            : state === 'failed'
+                ? `${item.file} File Failed`
+                : item.phase === 'validation'
+                    ? state === 'active' ? `Validating ${item.file} File` : `${item.file} File Validated`
+                    : state === 'active' ? `Importing ${item.file} File` : `${item.file} File Imported`
+        return { ...item, state, label }
     })
 })
 const formatDateRange = (from?: string | null, to?: string | null) => {
@@ -397,7 +402,7 @@ const formatDateRange = (from?: string | null, to?: string | null) => {
             aria-atomic="true"
             class="flex flex-col gap-5"
         >
-            <Timeline :value="timelineItems" align="left" class="import-progress-timeline">
+            <Timeline :value="timelineItems" layout="horizontal" align="top" class="import-progress-timeline">
                 <template #marker="{ item }">
                     <span class="import-progress-marker" :class="`import-progress-marker--${item.state}`">
                         <i v-if="item.state === 'active'" class="pi pi-spin pi-spinner" aria-hidden="true"></i>
@@ -550,11 +555,12 @@ const formatDateRange = (from?: string | null, to?: string | null) => {
 <style scoped>
 .import-progress-timeline {
     margin: 0 auto;
-    width: min(100%, 28rem);
-    max-height: 18rem;
-    overflow-y: auto;
-    padding: 0.25rem 0.5rem;
+    width: 100%;
+    overflow-x: auto;
+    padding: 0.25rem 0.5rem 0.75rem;
 }
+
+:deep(.import-progress-timeline .p-timeline-event) { min-width: 9rem; }
 
 .import-progress-marker {
     display: inline-flex;
