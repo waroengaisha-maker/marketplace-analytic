@@ -30,20 +30,20 @@ const optimisticOperationId = 0
 const selectedCount = computed(() => Number(!!form.order_report) + Number(!!form.income_report))
 const isImportBusy = computed(() => form.processing || ['queued', 'processing'].includes(importStatus.value?.status ?? ''))
 const submitLabel = computed(() => {
-    if (form.processing) return 'Mengimpor...'
-    if (selectedCount.value === 2) return 'Upload Semua'
+    if (form.processing) return 'Importing...'
+    if (selectedCount.value === 2) return 'Upload All'
     if (form.order_report) return 'Upload Order'
     if (form.income_report) return 'Upload Income'
-    return 'Pilih laporan untuk diimpor'
+    return 'Select a report to upload'
 })
 
 function validateFile(field: ReportField, file: File | null): boolean {
     clientErrors.value[field] = file === null
         ? ''
         : !/\.(xlsx|xls)$/i.test(file.name)
-            ? 'File harus berformat XLSX atau XLS.'
+            ? 'File must be in XLSX or XLS format.'
             : file.size > 50 * 1024 * 1024
-                ? 'Ukuran file maksimal 50 MB.'
+                ? 'File size must not exceed 50 MB.'
                 : ''
 
     return !clientErrors.value[field]
@@ -124,7 +124,7 @@ function submit() {
                 status: 'failed',
                 orders: 0,
                 income: 0,
-                error: validationMessage ?? 'Upload gagal. Periksa file laporan dan coba lagi.',
+                error: validationMessage ?? 'Upload failed. Check the report file and try again.',
             }
             trackedOperationId.value = null
 
@@ -204,18 +204,18 @@ onBeforeUnmount(() => {
     <div class="flex w-full min-w-0 flex-col gap-6" :aria-busy="isImportBusy">
         <PageHeader
             section="Imports"
-            title="Upload Laporan"
+            title="Upload Reports"
         />
         <AppAlert type="error" :message="page.props.flash?.error" />
 
         <Card>
-            <template #title>Pilih file laporan</template>
+            <template #title>Select report files</template>
 
             <template #content>
                 <div class="flex flex-col gap-5">
                     <div class="grid gap-4 md:grid-cols-2">
                         <div class="flex min-w-0 flex-col gap-2">
-                            <span class="font-medium">Laporan Order <span class="text-sm font-normal text-color-secondary">(opsional)</span></span>
+                            <span class="font-medium">Order Report <span class="text-sm font-normal text-color-secondary">(optional)</span></span>
                             <div class="flex flex-wrap items-center gap-3">
                                 <div class="relative inline-flex">
                                     <input
@@ -230,7 +230,7 @@ onBeforeUnmount(() => {
                                     <Button
                                         type="button"
                                         icon="pi pi-file-excel"
-                                        label="Pilih file"
+                                        label="Choose file"
                                         :disabled="form.processing"
                                         aria-controls="order-report"
                                         @click="openFilePicker('order_report')"
@@ -239,7 +239,7 @@ onBeforeUnmount(() => {
                                 <span v-if="form.order_report" class="min-w-0 max-w-full truncate text-sm text-color-secondary">
                                     {{ form.order_report.name }}
                                 </span>
-                                <span v-else class="text-sm text-color-secondary">XLSX/XLS, maksimal 50 MB</span>
+                                <span v-else class="text-sm text-color-secondary">XLSX/XLS, maximum 50 MB</span>
                             </div>
                             <FeedbackMessage
                                 v-if="clientErrors.order_report"
@@ -247,12 +247,12 @@ onBeforeUnmount(() => {
                                 severity="error"
                                 :message="clientErrors.order_report"
                             />
-                            <small v-else-if="form.order_report" class="text-color-secondary">File dipilih. Jenis laporan akan diverifikasi saat import.</small>
+                            <small v-else-if="form.order_report" class="text-color-secondary">File selected. The report type will be verified during import.</small>
                             <small v-if="form.errors.order_report" class="p-error block">{{ form.errors.order_report }}</small>
                         </div>
 
                         <div class="flex min-w-0 flex-col gap-2">
-                            <span class="font-medium">Laporan Income <span class="text-sm font-normal text-color-secondary">(opsional)</span></span>
+                            <span class="font-medium">Income Report <span class="text-sm font-normal text-color-secondary">(optional)</span></span>
                             <div class="flex flex-wrap items-center gap-3">
                                 <div class="relative inline-flex">
                                     <input
@@ -267,7 +267,7 @@ onBeforeUnmount(() => {
                                     <Button
                                         type="button"
                                         icon="pi pi-file-excel"
-                                        label="Pilih file"
+                                        label="Choose file"
                                         :disabled="form.processing"
                                         aria-controls="income-report"
                                         @click="openFilePicker('income_report')"
@@ -276,7 +276,7 @@ onBeforeUnmount(() => {
                                 <span v-if="form.income_report" class="min-w-0 max-w-full truncate text-sm text-color-secondary">
                                     {{ form.income_report.name }}
                                 </span>
-                                <span v-else class="text-sm text-color-secondary">XLSX/XLS, maksimal 50 MB</span>
+                                <span v-else class="text-sm text-color-secondary">XLSX/XLS, maximum 50 MB</span>
                             </div>
                             <FeedbackMessage
                                 v-if="clientErrors.income_report"
@@ -284,7 +284,7 @@ onBeforeUnmount(() => {
                                 severity="error"
                                 :message="clientErrors.income_report"
                             />
-                            <small v-else-if="form.income_report" class="text-color-secondary">File dipilih. Jenis laporan akan diverifikasi saat import.</small>
+                            <small v-else-if="form.income_report" class="text-color-secondary">File selected. The report type will be verified during import.</small>
                             <small v-if="form.errors.income_report" class="p-error block">{{ form.errors.income_report }}</small>
                         </div>
                     </div>
@@ -302,7 +302,7 @@ onBeforeUnmount(() => {
                             <Button
                                 type="button"
                                 icon="pi pi-refresh"
-                                label="Reset file"
+                                label="Reset files"
                                 severity="secondary"
                                 outlined
                                 :disabled="form.processing || selectedCount === 0"

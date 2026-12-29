@@ -36,6 +36,12 @@ When developing the UI, always prioritize the PrimeVue 5 components already avai
 
 This repository contains a Laravel application. Complete the following setup before working on the user's request.
 
+## UI Language Standard
+
+- Naming, text, and labels across the UI are English-first.
+- Keep terminology consistent across pages, dialogs, buttons, validation messages, and status labels.
+- New or revised UI copy must use English unless a localized translation is explicitly requested.
+
 ## Prerequisites
 
 Verify that PHP and Composer are available:

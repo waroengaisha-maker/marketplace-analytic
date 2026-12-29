@@ -385,7 +385,7 @@ const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisi
         :close-on-escape="false"
         :draggable="false"
         :style="{ width: 'min(560px, calc(100vw - 2rem))' }"
-        aria-label="Import laporan"
+        aria-label="Import reports"
     >
         <div
             role="status"
@@ -485,7 +485,7 @@ const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisi
                 class="flex items-center justify-center gap-2 text-center text-sm font-medium text-red-500"
             >
                 <i class="pi pi-times-circle" aria-hidden="true"></i>
-                <span>{{ props.operation.error || 'Import gagal diproses.' }}</span>
+                <span>{{ props.operation.error || 'Import failed to process.' }}</span>
             </div>
 
             <div
@@ -529,7 +529,7 @@ const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisi
                 <Button
                     v-if="isSummaryRevealed"
                     type="button"
-                    label="Tutup"
+                    label="Close"
                     :icon="isCompleted ? 'pi pi-check' : 'pi pi-times'"
                     :severity="isCompleted ? 'success' : 'secondary'"
                     @click="emit('dismiss')"
