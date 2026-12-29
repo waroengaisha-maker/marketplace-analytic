@@ -532,7 +532,8 @@ const formatDateRange = (from?: string | null, to?: string | null) => {
                         <div>
                             <p class="import-summary__label">Order</p>
                             <p class="import-summary__value">{{ props.operation.orders }}</p>
-                            <p class="text-xs text-color-secondary">{{ formatDateRange(props.operation.orderDateFrom, props.operation.orderDateTo) }}</p>
+                            <p class="mt-1 text-[0.65rem] font-medium uppercase tracking-wide text-color-secondary">Date range</p>
+                            <p class="text-xs leading-tight text-color-secondary">{{ formatDateRange(props.operation.orderDateFrom, props.operation.orderDateTo) }}</p>
                         </div>
                     </div>
 
@@ -545,7 +546,8 @@ const formatDateRange = (from?: string | null, to?: string | null) => {
                         <div>
                             <p class="import-summary__label">Income</p>
                             <p class="import-summary__value">{{ props.operation.income }}</p>
-                            <p class="text-xs text-color-secondary">{{ formatDateRange(props.operation.incomeDateFrom, props.operation.incomeDateTo) }}</p>
+                            <p class="mt-1 text-[0.65rem] font-medium uppercase tracking-wide text-color-secondary">Date range</p>
+                            <p class="text-xs leading-tight text-color-secondary">{{ formatDateRange(props.operation.incomeDateFrom, props.operation.incomeDateTo) }}</p>
                         </div>
                     </div>
                 </div>
