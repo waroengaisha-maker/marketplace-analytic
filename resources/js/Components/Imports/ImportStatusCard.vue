@@ -426,9 +426,9 @@ const formatDateRange = (from?: string | null, to?: string | null) => {
 
             <div
                 v-if="!isSummaryRevealed && !isFailed"
-                class="flex items-center justify-center gap-2 text-center text-sm font-medium text-color-secondary"
+                class="flex min-h-10 items-center justify-center gap-2 text-center text-base font-medium text-color-secondary"
             >
-                <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+                <i class="pi pi-spin pi-spinner text-sm" aria-hidden="true"></i>
                 <span>Please wait ...</span>
             </div>
 
