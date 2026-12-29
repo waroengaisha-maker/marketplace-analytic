@@ -555,7 +555,9 @@ const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisi
 }
 
 .import-step-label--completed {
-    color: var(--p-green-500);
+    color: var(--p-green-500) !important;
+    opacity: 1 !important;
+    animation: none !important;
 }
 
 .import-step-label--active {
