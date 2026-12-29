@@ -2,7 +2,9 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import Button from 'primevue/button'
 import Dialog from 'primevue/dialog'
-import Steps from 'primevue/steps'
+import Step from 'primevue/step'
+import StepList from 'primevue/steplist'
+import Stepper from 'primevue/stepper'
 
 type ImportStatus = 'queued' | 'processing' | 'completed' | 'failed'
 
@@ -345,11 +347,6 @@ const stepLabel = (step: number) => {
 
     return 'Finished'
 }
-const stepItems = computed(() => [
-    { step: 1, label: stepLabel(1) },
-    { step: 2, label: stepLabel(2) },
-    { step: 3, label: stepLabel(3) },
-])
 
 const timelineSteps = computed(() => [
     {
@@ -400,18 +397,25 @@ const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisi
             aria-atomic="true"
             class="flex flex-col gap-7"
         >
-            <Steps
-                :model="stepItems"
-                :active-step="Number(stepperValue) - 1"
-                readonly
-                class="mb-5 w-full"
-            >
-                <template #item="{ item }">
-                    <span class="import-step-label" :class="`import-step-label--${stepVisualState(item.step)}`">
-                        {{ item.label }}
-                    </span>
-                </template>
-            </Steps>
+            <Stepper :value="stepperValue" linear class="mb-5 w-full">
+                <StepList>
+                    <Step value="1" :class="`import-step--${stepVisualState(1)}`">
+                        <span class="import-step-label" :class="`import-step-label--${stepVisualState(1)}`">
+                            {{ stepLabel(1) }}
+                        </span>
+                    </Step>
+                    <Step value="2" :class="`import-step--${stepVisualState(2)}`">
+                        <span class="import-step-label" :class="`import-step-label--${stepVisualState(2)}`">
+                            {{ stepLabel(2) }}
+                        </span>
+                    </Step>
+                    <Step value="3" :class="`import-step--${stepVisualState(3)}`">
+                        <span class="import-step-label" :class="`import-step-label--${stepVisualState(3)}`">
+                            {{ stepLabel(3) }}
+                        </span>
+                    </Step>
+                </StepList>
+            </Stepper>
 
             <div v-if="false" ref="timelineRef" class="import-timeline">
                 <span
@@ -566,6 +570,28 @@ const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisi
 .import-step-label--pending {
     color: var(--p-text-muted-color);
     opacity: 0.75;
+}
+
+:deep(.import-step--completed .p-step-number) {
+    border-color: var(--p-green-500);
+    background: var(--p-green-500);
+    color: white;
+}
+
+:deep(.import-step--active .p-step-number) {
+    border-color: var(--p-primary-color);
+    color: var(--p-primary-color);
+}
+
+:deep(.import-step--failed .p-step-number) {
+    border-color: var(--p-red-500);
+    background: var(--p-red-500);
+    color: white;
+}
+
+:deep(.import-step--completed .import-step-label),
+:deep(.import-step--failed .import-step-label) {
+    opacity: 1;
 }
 
 @keyframes import-step-label-pulse {
