@@ -317,23 +317,7 @@ const stepVisualState = (step: number) => {
     return 'pending'
 }
 const stepLabel = (step: number) => {
-    const state = stepVisualState(step)
-
-    if (step === 1) {
-        if (state === 'active') return 'Validating ...'
-        if (state === 'completed') return 'Validated'
-        if (state === 'failed') return 'Validation failed'
-        return 'Validate'
-    }
-
-    if (step === 2) {
-        if (state === 'active') return 'Importing ...'
-        if (state === 'completed') return 'Imported'
-        if (state === 'failed') return 'Import failed'
-        return 'Import'
-    }
-
-    return 'Import'
+    return step === 1 ? 'Validate' : 'Import'
 }
 
 const timelineSteps = computed(() => [
