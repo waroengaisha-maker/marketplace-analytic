@@ -34,7 +34,7 @@ const submitLabel = computed(() => {
     if (selectedCount.value === 2) return 'Import All'
     if (form.order_report) return 'Import Order'
     if (form.income_report) return 'Import Income'
-    return 'Select a file to import'
+    return 'Import files'
 })
 
 function validateFile(field: ReportField, file: File | null): boolean {
