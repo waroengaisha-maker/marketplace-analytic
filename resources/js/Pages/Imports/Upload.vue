@@ -4,6 +4,8 @@ import { useEcho } from '@laravel/echo-vue'
 import { Head, useForm, usePage } from '@inertiajs/vue3'
 import Button from 'primevue/button'
 import Card from 'primevue/card'
+import Dialog from 'primevue/dialog'
+import Message from 'primevue/message'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import AppAlert from '../../Components/AppAlert.vue'
 import FeedbackMessage from '../../Components/FeedbackMessage.vue'
@@ -26,6 +28,7 @@ const incomeFileInput = ref<HTMLInputElement | null>(null)
 const importStatus = ref<ImportOperation | null>(page.props.activeOperation ?? null)
 const trackedOperationId = ref<number | null>(page.props.flash?.import_operation_id ?? page.props.activeOperation?.id ?? null)
 const optimisticOperationId = 0
+const exportGuideVisible = ref(false)
 
 const selectedCount = computed(() => Number(!!form.order_report) + Number(!!form.income_report))
 const isImportBusy = computed(() => form.processing || ['queued', 'processing'].includes(importStatus.value?.status ?? ''))
@@ -206,8 +209,48 @@ onBeforeUnmount(() => {
             section="Imports"
             title="Files"
             description="Select Order or Income files to validate and import marketplace data."
-        />
+        >
+            <template #actions>
+                <Button
+                    type="button"
+                    icon="pi pi-question-circle"
+                    label="How to export files"
+                    severity="secondary"
+                    outlined
+                    @click="exportGuideVisible = true"
+                />
+            </template>
+        </PageHeader>
         <AppAlert type="error" :message="page.props.flash?.error" />
+
+        <Dialog
+            v-model:visible="exportGuideVisible"
+            modal
+            header="How to export files"
+            :style="{ width: 'min(640px, calc(100vw - 2rem))' }"
+        >
+            <div class="flex flex-col gap-5 text-sm">
+                <section>
+                    <h2 class="mb-2 text-base font-semibold">Order file</h2>
+                    <ol class="m-0 list-decimal space-y-1 pl-5">
+                        <li>Open Shopee Seller Centre and sign in to your shop.</li>
+                        <li>Open <strong>Orders</strong> or <strong>My Orders</strong>.</li>
+                        <li>Select the required date range and choose <strong>Export</strong> or <strong>Download</strong>.</li>
+                    </ol>
+                </section>
+                <section>
+                    <h2 class="mb-2 text-base font-semibold">Income file</h2>
+                    <ol class="m-0 list-decimal space-y-1 pl-5">
+                        <li>Open <strong>Finance</strong> → <strong>My Income</strong>.</li>
+                        <li>Select the <strong>Released</strong> tab.</li>
+                        <li>Choose the date range and export the income file.</li>
+                    </ol>
+                </section>
+                <Message severity="info" :closable="false">
+                    Order dates are based on when an order was placed. Income dates are based on when funds were released, so the two date ranges may differ.
+                </Message>
+            </div>
+        </Dialog>
 
         <Card>
             <template #content>
