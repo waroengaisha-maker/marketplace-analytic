@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import Button from 'primevue/button'
+import Dialog from 'primevue/dialog'
 import Step from 'primevue/step'
 import StepList from 'primevue/steplist'
 import Stepper from 'primevue/stepper'
@@ -348,7 +349,16 @@ const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisi
 </script>
 
 <template>
-    <div class="import-status-card">
+    <Dialog
+        :visible="true"
+        modal
+        :closable="false"
+        :dismissable-mask="false"
+        :close-on-escape="false"
+        :draggable="false"
+        :style="{ width: 'min(720px, calc(100vw - 2rem))' }"
+        aria-label="Import laporan"
+    >
         <div
             role="status"
             aria-live="polite"
@@ -489,7 +499,7 @@ const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisi
                 />
             </div>
         </div>
-    </div>
+    </Dialog>
 </template>
 
 <style scoped>
