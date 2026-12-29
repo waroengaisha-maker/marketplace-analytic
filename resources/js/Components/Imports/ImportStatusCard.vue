@@ -332,14 +332,14 @@ const stepLabel = (step: number) => {
     const state = stepVisualState(step)
 
     if (step === 1) {
-        if (state === 'active') return 'Please wait ...'
+        if (state === 'active') return 'Validating ...'
         if (state === 'completed') return 'Validated'
         if (state === 'failed') return 'Validation failed'
         return 'Validate'
     }
 
     if (step === 2) {
-        if (state === 'active') return 'Please wait ...'
+        if (state === 'active') return 'Importing ...'
         if (state === 'completed') return 'Imported'
         if (state === 'failed') return 'Import failed'
         return 'Import'
@@ -354,7 +354,7 @@ const timelineSteps = computed(() => [
         label: isOptimisticFailure.value
             ? 'Rejected'
             : isUploading.value
-                ? 'Please wait ...'
+                ? 'Validating ...'
                 : 'File valid',
         active: isUploading.value && !isOptimisticFailure.value,
         achieved: isUploaded.value && !isOptimisticFailure.value,
@@ -365,7 +365,7 @@ const timelineSteps = computed(() => [
         label: isOptimisticFailure.value
             ? 'Not imported'
             : isProcessing.value
-            ? 'Please wait ...'
+            ? 'Importing ...'
             : isCompleted.value
                 ? 'Imported'
                 : isFailed.value
@@ -423,6 +423,14 @@ const formatDateRange = (from?: string | null, to?: string | null) => {
                     </Step>
                 </StepList>
             </Stepper>
+
+            <div
+                v-if="!isSummaryRevealed && !isFailed"
+                class="flex items-center justify-center gap-2 text-center text-sm font-medium text-color-secondary"
+            >
+                <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+                <span>Please wait ...</span>
+            </div>
 
             <div v-if="false" ref="timelineRef" class="import-timeline">
                 <span
