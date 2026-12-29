@@ -107,8 +107,8 @@ const navigation = computed<NavigationSection[]>(() => {
         {
             label: 'Imports',
             items: [
-                { name: 'Import History', href: '/imports', icon: 'pi pi-fw pi-history' },
-                { name: 'Import Files', href: '/imports/upload', icon: 'pi pi-fw pi-upload' },
+                { name: 'Files', href: '/imports/upload', icon: 'pi pi-fw pi-upload' },
+                { name: 'History', href: '/imports', icon: 'pi pi-fw pi-history' },
             ],
         },
         {
