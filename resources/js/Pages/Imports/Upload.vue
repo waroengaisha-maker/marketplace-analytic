@@ -207,7 +207,6 @@ onBeforeUnmount(() => {
             title="Upload Laporan"
         />
         <AppAlert type="error" :message="page.props.flash?.error" />
-        <ImportStatusCard v-if="importStatus" :operation="importStatus" @dismiss="resetImportStatus" />
 
         <Card>
             <template #title>Pilih file laporan</template>
@@ -314,5 +313,7 @@ onBeforeUnmount(() => {
                 </div>
             </template>
         </Card>
+
+        <ImportStatusCard v-if="importStatus" :operation="importStatus" @dismiss="resetImportStatus" />
     </div>
 </template>
