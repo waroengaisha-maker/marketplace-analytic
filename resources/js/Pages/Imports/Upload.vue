@@ -226,6 +226,8 @@ onBeforeUnmount(() => {
         <Dialog
             v-model:visible="exportGuideVisible"
             modal
+            :closable="false"
+            dismissable-mask
             header="How to get the files"
             :style="{ width: 'min(640px, calc(100vw - 2rem))' }"
         >
@@ -250,6 +252,14 @@ onBeforeUnmount(() => {
                     Order dates are based on when an order was placed. Income dates are based on when funds were released, so the two date ranges may differ.
                 </Message>
             </div>
+            <template #footer>
+                <Button
+                    type="button"
+                    label="Close"
+                    severity="secondary"
+                    @click="exportGuideVisible = false"
+                />
+            </template>
         </Dialog>
 
         <Card>
