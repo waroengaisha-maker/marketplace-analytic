@@ -248,6 +248,7 @@ onBeforeUnmount(() => {
                                 severity="error"
                                 :message="clientErrors.order_report"
                             />
+                            <small v-else-if="form.order_report" class="text-green-600">File valid dan siap diimport.</small>
                             <small v-if="form.errors.order_report" class="p-error block">{{ form.errors.order_report }}</small>
                         </div>
 
@@ -284,6 +285,7 @@ onBeforeUnmount(() => {
                                 severity="error"
                                 :message="clientErrors.income_report"
                             />
+                            <small v-else-if="form.income_report" class="text-green-600">File valid dan siap diimport.</small>
                             <small v-if="form.errors.income_report" class="p-error block">{{ form.errors.income_report }}</small>
                         </div>
                     </div>

@@ -312,8 +312,8 @@ const timelineSteps = computed(() => [
         label: isOptimisticFailure.value
             ? 'Rejected'
             : isUploading.value
-                ? 'Uploading ...'
-                : 'Uploaded',
+                ? 'Validating ...'
+                : 'File valid',
         active: isUploading.value && !isOptimisticFailure.value,
         achieved: isUploaded.value && !isOptimisticFailure.value,
         failed: isOptimisticFailure.value,
@@ -321,14 +321,14 @@ const timelineSteps = computed(() => [
     {
         key: 'processing',
         label: isOptimisticFailure.value
-            ? 'Not processed'
+            ? 'Not imported'
             : isProcessing.value
-            ? 'Processing ...'
+            ? 'Importing ...'
             : isCompleted.value
-                ? 'Successful'
+                ? 'Imported'
                 : isFailed.value
-                    ? 'Failed'
-                    : 'Processing',
+                    ? 'Import failed'
+                    : 'Ready',
         active: isProcessing.value,
         achieved: isCompleted.value,
         failed: isFailed.value && !isOptimisticFailure.value,
@@ -341,7 +341,10 @@ const statusMessage = computed(() => {
         return props.operation.error || 'Import gagal diproses.'
     }
 
-    return isSummaryRevealed.value ? 'Finished' : 'Please wait...'
+    if (isUploading.value) return 'Memvalidasi file...'
+    if (isProcessing.value) return 'Mengimpor laporan...'
+
+    return isSummaryRevealed.value ? 'Import selesai.' : 'Menyiapkan import...'
 })
 </script>
 
