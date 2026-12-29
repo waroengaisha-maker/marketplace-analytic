@@ -49,7 +49,6 @@ class ImportReportsJob implements ShouldBeUnique, ShouldQueue
         $this->broadcastStatus($operation);
 
         try {
-            $importStartedAt = now();
             $result = DB::transaction(function () use ($operation, $orders, $income): array {
                 return [
                     'orders' => $operation->order_path
@@ -61,17 +60,15 @@ class ImportReportsJob implements ShouldBeUnique, ShouldQueue
                 ];
             });
 
-            $orderDates = DB::table('marketplace_orders')->where('user_id', $operation->user_id)->where('created_at', '>=', $importStartedAt)->pluck('order_created_at')->filter();
-            $incomeDates = DB::table('marketplace_income')->where('user_id', $operation->user_id)->where('created_at', '>=', $importStartedAt)->pluck('order_created_at')->filter();
+            $orderDates = $operation->order_path ? $orders->dateRange() : ['from' => null, 'to' => null];
+            $incomeDates = $operation->income_path ? $income->dateRange() : ['from' => null, 'to' => null];
 
             $operation->update([
                 'status' => 'completed',
                 'orders' => $result['orders'],
                 'income' => $result['income'],
-                'order_date_from' => $orderDates->min() ? substr((string) $orderDates->min(), 0, 10) : null,
-                'order_date_to' => $orderDates->max() ? substr((string) $orderDates->max(), 0, 10) : null,
-                'income_date_from' => $incomeDates->min() ? substr((string) $incomeDates->min(), 0, 10) : null,
-                'income_date_to' => $incomeDates->max() ? substr((string) $incomeDates->max(), 0, 10) : null,
+                'order_date_from' => $orderDates['from'], 'order_date_to' => $orderDates['to'],
+                'income_date_from' => $incomeDates['from'], 'income_date_to' => $incomeDates['to'],
             ]);
             $operation->refresh();
             $this->broadcastStatus($operation);

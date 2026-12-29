@@ -9,6 +9,9 @@ use Throwable;
 
 class IncomeReportImporter
 {
+    private ?string $dateFrom = null;
+    private ?string $dateTo = null;
+
     public function import(string $path, int $userId): int
     {
         $reader = IOFactory::createReaderForFile($path);
@@ -36,6 +39,8 @@ class IncomeReportImporter
             $productKey = hash('sha256', mb_strtolower(trim((string) ($data['Nama Produk'] ?? ''))));
             $variationKey = $this->key($variationName);
             $itemKey = $this->lineKey($orderNumber, $data['Nama Produk'] ?? null, $productPrice);
+            $reportDate = $this->date($data['Waktu Pesanan Dibuat'] ?? null);
+            $this->trackDate($reportDate);
 
             $payload[] = [
                 'user_id' => $userId,
@@ -52,7 +57,7 @@ class IncomeReportImporter
                 'variation_key' => $variationKey,
                 'unit_price' => $unitPrice,
                 'quantity' => $quantity,
-                'order_created_at' => $this->date($data['Waktu Pesanan Dibuat'] ?? null),
+                'order_created_at' => $reportDate,
                 'fund_released_at' => $this->date($data['Tanggal Dana Dilepaskan'] ?? null),
                 'release_method' => $this->text($data['Metode Pelepasan Dana'] ?? null),
                 'order_type' => $this->text($data['Tipe Pesanan'] ?? null),
@@ -85,6 +90,19 @@ class IncomeReportImporter
         $payload = $this->uniqueRows($payload);
 
         return $this->persist($payload, $userId);
+    }
+
+    public function dateRange(): array
+    {
+        return ['from' => $this->dateFrom, 'to' => $this->dateTo];
+    }
+
+    private function trackDate(?string $date): void
+    {
+        if ($date === null) return;
+        $day = substr($date, 0, 10);
+        $this->dateFrom = $this->dateFrom === null || $day < $this->dateFrom ? $day : $this->dateFrom;
+        $this->dateTo = $this->dateTo === null || $day > $this->dateTo ? $day : $this->dateTo;
     }
 
     /**

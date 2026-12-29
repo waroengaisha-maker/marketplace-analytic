@@ -11,6 +11,9 @@ use Throwable;
 
 class OrderReportImporter
 {
+    private ?string $dateFrom = null;
+    private ?string $dateTo = null;
+
     public function __construct(
         private readonly OrderCostAllocationService $allocation,
     ) {}
@@ -43,6 +46,8 @@ class OrderReportImporter
                 $data['Nama Produk'] ?? null,
                 $discountedPrice === null || $quantity === null ? null : $discountedPrice * $quantity
             );
+            $reportDate = $this->date($data['Waktu Pesanan Dibuat'] ?? null);
+            $this->trackDate($reportDate);
 
             $payload[] = [
                 'user_id' => $userId,
@@ -84,7 +89,7 @@ class OrderReportImporter
                 'shipping_address' => $this->text($data['Alamat Pengiriman'] ?? null),
                 'city' => $this->text($data['Kota/Kabupaten'] ?? null),
                 'province' => $this->text($data['Provinsi'] ?? null),
-                'order_created_at' => $this->date($data['Waktu Pesanan Dibuat'] ?? null),
+                'order_created_at' => $reportDate,
                 'payment_at' => $this->date($data['Waktu Pembayaran Dilakukan'] ?? null),
                 'shipped_at' => $this->date($data['Waktu Pengiriman Diatur'] ?? null),
                 'completed_at' => $this->date($data['Waktu Pesanan Selesai'] ?? null),
@@ -95,6 +100,19 @@ class OrderReportImporter
         }
 
         return $this->persist($payload, $userId);
+    }
+
+    public function dateRange(): array
+    {
+        return ['from' => $this->dateFrom, 'to' => $this->dateTo];
+    }
+
+    private function trackDate(?string $date): void
+    {
+        if ($date === null) return;
+        $day = substr($date, 0, 10);
+        $this->dateFrom = $this->dateFrom === null || $day < $this->dateFrom ? $day : $this->dateFrom;
+        $this->dateTo = $this->dateTo === null || $day > $this->dateTo ? $day : $this->dateTo;
     }
 
     /**
