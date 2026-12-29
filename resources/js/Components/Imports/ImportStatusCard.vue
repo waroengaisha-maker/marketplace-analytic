@@ -379,6 +379,12 @@ const timelineSteps = computed(() => [
 
 const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisible.value)
 const isDialogVisible = ref(true)
+const progressMessage = computed(() => {
+    if (props.operation.status === 'completed') return 'Finished'
+    if (props.operation.status === 'processing') return 'Importing ...'
+
+    return 'Validating ...'
+})
 const formatDateRange = (from?: string | null, to?: string | null) => {
     if (!from || !to) return 'Date range unavailable'
 
@@ -431,7 +437,7 @@ const formatDateRange = (from?: string | null, to?: string | null) => {
                 class="flex min-h-10 items-center justify-center gap-2 text-center text-base font-medium text-green-500"
             >
                 <i class="pi pi-spin pi-spinner text-sm" aria-hidden="true"></i>
-                <span>Please wait ...</span>
+                <span>{{ progressMessage }}</span>
             </div>
 
             <div v-if="false" ref="timelineRef" class="import-timeline">
