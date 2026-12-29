@@ -370,15 +370,15 @@ const statusMessage = computed(() => {
                 <StepList>
                     <Step value="1">
                         <i v-if="isCompletedStep(1)" class="pi pi-check mr-1" aria-hidden="true"></i>
-                        <span v-else>1</span> Pilih file
+                        Pilih file
                     </Step>
                     <Step value="2">
                         <i v-if="isCompletedStep(2)" class="pi pi-check mr-1" aria-hidden="true"></i>
-                        <span v-else>2</span> Validasi
+                        Validasi
                     </Step>
                     <Step value="3">
                         <i v-if="isCompletedStep(3)" class="pi pi-check mr-1" aria-hidden="true"></i>
-                        <span v-else>3</span> Import
+                        Import
                     </Step>
                     <Step value="4">Selesai</Step>
                 </StepList>
