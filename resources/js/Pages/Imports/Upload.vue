@@ -214,7 +214,7 @@ onBeforeUnmount(() => {
                 <div class="flex flex-col gap-5">
                     <div class="grid gap-4 md:grid-cols-2">
                         <div class="flex min-w-0 flex-col gap-2">
-                            <span class="font-medium">Order File <span class="text-sm font-normal text-color-secondary">(optional)</span></span>
+                            <span class="font-medium">Order <span class="text-sm font-normal text-color-secondary">(optional)</span></span>
                             <div class="flex flex-wrap items-center gap-3">
                                 <div class="relative inline-flex">
                                     <input
@@ -251,7 +251,7 @@ onBeforeUnmount(() => {
                         </div>
 
                         <div class="flex min-w-0 flex-col gap-2">
-                            <span class="font-medium">Income File <span class="text-sm font-normal text-color-secondary">(optional)</span></span>
+                            <span class="font-medium">Income <span class="text-sm font-normal text-color-secondary">(optional)</span></span>
                             <div class="flex flex-wrap items-center gap-3">
                                 <div class="relative inline-flex">
                                     <input
