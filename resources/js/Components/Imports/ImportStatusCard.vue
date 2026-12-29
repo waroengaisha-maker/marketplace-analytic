@@ -339,33 +339,36 @@ const progressMessage = computed(() => {
     if (props.operation.status === 'completed') return 'Finished'
     if (props.operation.status === 'processing') return `Importing ${fileDescription.value} ...`
 
-    return `Validating ${fileDescription.value} ...`
+    return 'Preparing import ...'
 })
 const timelineItems = computed(() => {
     const files = props.fileTypes?.length ? props.fileTypes : ['Files']
-    const items = files.flatMap((file) => [
-        { key: `${file}-validation`, phase: 'validation', file },
-        { key: `${file}-import`, phase: 'import', file },
-    ])
+    const items = [
+        { key: 'validated', phase: 'validated', file: null },
+        ...files.map((file) => ({ key: `${file}-import`, phase: 'import', file })),
+    ]
     items.push({ key: 'finished', phase: 'finished', file: null })
 
-    const activeIndex = props.operation.status === 'completed'
+    const firstImportIndex = 1
+    const activeIndex = props.operation.status === 'failed'
+        ? firstImportIndex
+        : props.operation.status === 'completed'
         ? items.length - 1
         : props.operation.status === 'processing'
-            ? Math.max(0, items.findIndex((item) => item.file?.toLowerCase() === props.operation.currentFile && item.phase === 'import'))
-            : 0
+            ? Math.max(firstImportIndex, items.findIndex((item) => item.file?.toLowerCase() === props.operation.currentFile && item.phase === 'import'))
+            : firstImportIndex
 
     return items.map((item, index) => {
         let state = index < activeIndex ? 'completed' : index === activeIndex ? 'active' : 'pending'
-        if (props.operation.status === 'failed' && item.file?.toLowerCase() === props.operation.currentFile && index >= activeIndex) state = 'failed'
+        if (props.operation.status === 'failed' && index === activeIndex) state = 'failed'
 
         if (item.phase === 'finished' && props.operation.status === 'completed') state = 'completed'
         const label = item.phase === 'finished'
             ? 'Finished'
-            : state === 'failed'
-                ? `${item.file} File Failed`
-                : item.phase === 'validation'
-                    ? state === 'active' ? `Validating ${item.file} File` : `${item.file} File Validated`
+            : item.phase === 'validated'
+                ? props.operation.status === 'failed' && index === activeIndex ? 'Validation failed' : 'Files Validated'
+                : state === 'failed'
+                    ? `${item.file} File Failed`
                     : state === 'active' ? `Importing ${item.file} File` : `${item.file} File Imported`
         return { ...item, state, label }
     })
