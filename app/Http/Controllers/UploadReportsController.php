@@ -24,11 +24,18 @@ class UploadReportsController extends Controller
             ->where('user_id', $request->user()->id);
 
         $activeOperation = $operationId
-            ? $operationQuery->whereKey($operationId)->first()
+            ? $operationQuery
+                ->whereKey($operationId)
+                ->whereIn('status', ['queued', 'processing'])
+                ->first()
             : $operationQuery
                 ->whereIn('status', ['queued', 'processing'])
                 ->latest('id')
                 ->first();
+
+        if ($operationId !== null && $activeOperation === null) {
+            $request->session()->forget('import_operation_id');
+        }
 
         if (
             $activeOperation?->status === 'processing'
