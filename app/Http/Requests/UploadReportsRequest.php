@@ -63,7 +63,7 @@ class UploadReportsRequest extends FormRequest
                 continue;
             }
 
-            $reportLabel = $field === 'order_report' ? 'Order Report' : 'Income Report';
+            $reportLabel = $field === 'order_report' ? 'Order File' : 'Income File';
 
             try {
                 $reader = IOFactory::createReaderForFile($this->file($field)->getRealPath());
@@ -94,7 +94,7 @@ class UploadReportsRequest extends FormRequest
                     $this->failedValidationMessage($field, "{$reportLabel}: required columns were not found: ".implode(', ', $missingLabels).'.');
                 }
             } catch (Throwable) {
-                $this->failedValidationMessage($field, "{$reportLabel}: the file could not be read as a valid Excel report.");
+                    $this->failedValidationMessage($field, "{$reportLabel}: the file could not be read as a valid Excel file.");
             }
         }
     }

@@ -31,10 +31,10 @@ const selectedCount = computed(() => Number(!!form.order_report) + Number(!!form
 const isImportBusy = computed(() => form.processing || ['queued', 'processing'].includes(importStatus.value?.status ?? ''))
 const submitLabel = computed(() => {
     if (form.processing) return 'Importing...'
-    if (selectedCount.value === 2) return 'Upload All'
-    if (form.order_report) return 'Upload Order'
-    if (form.income_report) return 'Upload Income'
-    return 'Select a report to upload'
+    if (selectedCount.value === 2) return 'Import All'
+    if (form.order_report) return 'Import Order'
+    if (form.income_report) return 'Import Income'
+    return 'Select a file to import'
 })
 
 function validateFile(field: ReportField, file: File | null): boolean {
@@ -124,7 +124,7 @@ function submit() {
                 status: 'failed',
                 orders: 0,
                 income: 0,
-                error: validationMessage ?? 'Upload failed. Check the report file and try again.',
+                error: validationMessage ?? 'Import failed. Check the file and try again.',
             }
             trackedOperationId.value = null
 
@@ -200,22 +200,22 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <Head title="Upload Files" />
+    <Head title="Import Files" />
     <div class="flex w-full min-w-0 flex-col gap-6" :aria-busy="isImportBusy">
         <PageHeader
             section="Imports"
-            title="Upload Reports"
+            title="Import Files"
         />
         <AppAlert type="error" :message="page.props.flash?.error" />
 
         <Card>
-            <template #title>Select report files</template>
+            <template #title>Select files</template>
 
             <template #content>
                 <div class="flex flex-col gap-5">
                     <div class="grid gap-4 md:grid-cols-2">
                         <div class="flex min-w-0 flex-col gap-2">
-                            <span class="font-medium">Order Report <span class="text-sm font-normal text-color-secondary">(optional)</span></span>
+                            <span class="font-medium">Order File <span class="text-sm font-normal text-color-secondary">(optional)</span></span>
                             <div class="flex flex-wrap items-center gap-3">
                                 <div class="relative inline-flex">
                                     <input
@@ -247,12 +247,12 @@ onBeforeUnmount(() => {
                                 severity="error"
                                 :message="clientErrors.order_report"
                             />
-                            <small v-else-if="form.order_report" class="text-color-secondary">File selected. The report type will be verified during import.</small>
+                            <small v-else-if="form.order_report" class="text-color-secondary">File selected. The file type will be verified during import.</small>
                             <small v-if="form.errors.order_report" class="p-error block">{{ form.errors.order_report }}</small>
                         </div>
 
                         <div class="flex min-w-0 flex-col gap-2">
-                            <span class="font-medium">Income Report <span class="text-sm font-normal text-color-secondary">(optional)</span></span>
+                            <span class="font-medium">Income File <span class="text-sm font-normal text-color-secondary">(optional)</span></span>
                             <div class="flex flex-wrap items-center gap-3">
                                 <div class="relative inline-flex">
                                     <input
@@ -284,7 +284,7 @@ onBeforeUnmount(() => {
                                 severity="error"
                                 :message="clientErrors.income_report"
                             />
-                            <small v-else-if="form.income_report" class="text-color-secondary">File selected. The report type will be verified during import.</small>
+                            <small v-else-if="form.income_report" class="text-color-secondary">File selected. The file type will be verified during import.</small>
                             <small v-if="form.errors.income_report" class="p-error block">{{ form.errors.income_report }}</small>
                         </div>
                     </div>
