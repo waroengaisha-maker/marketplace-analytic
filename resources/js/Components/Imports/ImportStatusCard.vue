@@ -314,7 +314,18 @@ const stepperValue = computed(() => {
 
     return '1'
 })
-const isCompletedStep = (step: number) => !isOptimisticFailure.value && Number(stepperValue.value) > step
+const isCompletedStep = (step: number) => !isOptimisticFailure.value
+    && (Number(stepperValue.value) > step || (isCompleted.value && step === 3))
+const stepVisualState = (step: number) => {
+    const currentStep = Number(stepperValue.value)
+
+    if (isFailed.value && step === currentStep) return 'failed'
+    if (isCompleted.value && step === currentStep) return 'completed'
+    if (step < currentStep) return 'completed'
+    if (step === currentStep) return 'active'
+
+    return 'pending'
+}
 
 const timelineSteps = computed(() => [
     {
@@ -368,14 +379,24 @@ const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisi
             <Stepper :value="stepperValue" linear class="mb-5 w-full">
                 <StepList>
                     <Step value="1">
-                        <i v-if="isCompletedStep(1)" class="pi pi-check mr-1" aria-hidden="true"></i>
-                        Validasi
+                        <span class="import-step-label" :class="`import-step-label--${stepVisualState(1)}`">
+                            <i v-if="isCompletedStep(1)" class="pi pi-check mr-1" aria-hidden="true"></i>
+                            Validasi
+                        </span>
                     </Step>
                     <Step value="2">
-                        <i v-if="isCompletedStep(2)" class="pi pi-check mr-1" aria-hidden="true"></i>
-                        Import
+                        <span class="import-step-label" :class="`import-step-label--${stepVisualState(2)}`">
+                            <i v-if="isCompletedStep(2)" class="pi pi-check mr-1" aria-hidden="true"></i>
+                            Import
+                        </span>
                     </Step>
-                    <Step value="3">Selesai</Step>
+                    <Step value="3">
+                        <span class="import-step-label" :class="`import-step-label--${stepVisualState(3)}`">
+                            <i v-if="isCompletedStep(3)" class="pi pi-check mr-1" aria-hidden="true"></i>
+                            <i v-else-if="stepVisualState(3) === 'failed'" class="pi pi-times mr-1" aria-hidden="true"></i>
+                            Selesai
+                        </span>
+                    </Step>
                 </StepList>
             </Stepper>
 
@@ -510,6 +531,33 @@ const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisi
     background: var(--p-card-background);
     padding: 1.25rem;
     box-shadow: 0 2px 8px color-mix(in srgb, var(--p-surface-900) 8%, transparent);
+}
+
+.import-step-label {
+    transition: color 200ms ease, opacity 200ms ease;
+}
+
+.import-step-label--completed {
+    color: var(--p-green-500);
+}
+
+.import-step-label--active {
+    color: var(--p-primary-color);
+    animation: import-step-label-pulse 1.6s ease-in-out infinite;
+}
+
+.import-step-label--failed {
+    color: var(--p-red-500);
+}
+
+.import-step-label--pending {
+    color: var(--p-text-muted-color);
+    opacity: 0.75;
+}
+
+@keyframes import-step-label-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
 }
 
 .import-timeline {
