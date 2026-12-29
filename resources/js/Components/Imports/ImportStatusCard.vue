@@ -514,7 +514,7 @@ const formatDateRange = (from?: string | null, to?: string | null) => {
 
             <div
                 v-if="isSummaryRevealed && isCompleted"
-                class="flex items-center justify-center gap-2 text-center text-base font-semibold text-green-500"
+                class="flex min-h-10 items-center justify-center gap-2 text-center text-base font-medium text-green-500"
             >
                 <i class="pi pi-check-circle" aria-hidden="true"></i>
                 <span>Finished</span>
