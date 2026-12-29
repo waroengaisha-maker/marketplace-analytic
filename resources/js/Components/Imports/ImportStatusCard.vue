@@ -332,14 +332,14 @@ const stepLabel = (step: number) => {
     const state = stepVisualState(step)
 
     if (step === 1) {
-        if (state === 'active') return 'Validating ...'
+        if (state === 'active') return 'Please wait ...'
         if (state === 'completed') return 'Validated'
         if (state === 'failed') return 'Validation failed'
         return 'Validate'
     }
 
     if (step === 2) {
-        if (state === 'active') return 'Importing ...'
+        if (state === 'active') return 'Please wait ...'
         if (state === 'completed') return 'Imported'
         if (state === 'failed') return 'Import failed'
         return 'Import'
@@ -354,7 +354,7 @@ const timelineSteps = computed(() => [
         label: isOptimisticFailure.value
             ? 'Rejected'
             : isUploading.value
-                ? 'Validating ...'
+                ? 'Please wait ...'
                 : 'File valid',
         active: isUploading.value && !isOptimisticFailure.value,
         achieved: isUploaded.value && !isOptimisticFailure.value,
@@ -365,7 +365,7 @@ const timelineSteps = computed(() => [
         label: isOptimisticFailure.value
             ? 'Not imported'
             : isProcessing.value
-            ? 'Importing ...'
+            ? 'Please wait ...'
             : isCompleted.value
                 ? 'Imported'
                 : isFailed.value
@@ -378,7 +378,18 @@ const timelineSteps = computed(() => [
 ])
 
 const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisible.value)
-const formatDateRange = (from?: string | null, to?: string | null) => from && to ? `${from} – ${to}` : 'Date range unavailable'
+const formatDateRange = (from?: string | null, to?: string | null) => {
+    if (!from || !to) return 'Date range unavailable'
+
+    const format = (value: string) => new Intl.DateTimeFormat('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        timeZone: 'UTC',
+    }).format(new Date(`${value}T00:00:00Z`))
+
+    return `${format(from)} – ${format(to)}`
+}
 </script>
 
 <template>
