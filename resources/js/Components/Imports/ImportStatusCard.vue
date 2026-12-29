@@ -436,7 +436,10 @@ const formatDateRange = (from?: string | null, to?: string | null) => {
                 v-if="!isSummaryRevealed && !isFailed"
                 class="flex min-h-10 items-center justify-center gap-2 text-center text-base font-medium text-green-500"
             >
-                <i class="pi pi-spin pi-spinner text-sm" aria-hidden="true"></i>
+                <i
+                    :class="progressMessage === 'Finished' ? 'pi pi-check-circle text-sm' : 'pi pi-spin pi-spinner text-sm'"
+                    aria-hidden="true"
+                ></i>
                 <span>{{ progressMessage }}</span>
             </div>
 
