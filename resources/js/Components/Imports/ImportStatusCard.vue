@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import Button from 'primevue/button'
-import ProgressSpinner from 'primevue/progressspinner'
 import Step from 'primevue/step'
 import StepList from 'primevue/steplist'
 import Stepper from 'primevue/stepper'
@@ -463,7 +462,7 @@ const statusMessage = computed(() => {
                             ? isCompleted
                                 ? 'pi pi-check-circle text-green-500'
                                 : 'pi pi-times-circle text-red-500'
-                            : 'pi pi-spin pi-spinner text-primary'
+                            : 'pi pi-info-circle text-primary'
                     "
                     aria-hidden="true"
                 ></i>
@@ -479,12 +478,7 @@ const statusMessage = computed(() => {
                 v-if="!summaryVisible && !isOptimisticFailure"
                 class="import-processing-state"
             >
-                <ProgressSpinner
-                    style="width: 2rem; height: 2rem"
-                    stroke-width="6"
-                    aria-label="Import sedang diproses"
-                />
-                <span>Menunggu hasil import...</span>
+                <span>Import sedang diproses...</span>
             </div>
 
             <Transition name="import-summary">
