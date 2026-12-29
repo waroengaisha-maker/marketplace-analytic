@@ -35,6 +35,10 @@ class ImportStatusUpdated implements ShouldBroadcastNow
             'status' => $this->operation->status,
             'orders' => $this->operation->orders,
             'income' => $this->operation->income,
+            'orderDateFrom' => optional($this->operation->order_date_from)->format('Y-m-d'),
+            'orderDateTo' => optional($this->operation->order_date_to)->format('Y-m-d'),
+            'incomeDateFrom' => optional($this->operation->income_date_from)->format('Y-m-d'),
+            'incomeDateTo' => optional($this->operation->income_date_to)->format('Y-m-d'),
             'error' => $this->operation->status === 'failed'
                 ? $this->operation->error_message
                 : null,

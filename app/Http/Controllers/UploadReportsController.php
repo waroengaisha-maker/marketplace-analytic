@@ -91,6 +91,10 @@ class UploadReportsController extends Controller
             'status' => $record->status,
             'orders' => $record->orders,
             'income' => $record->income,
+            'orderDateFrom' => optional($record->order_date_from)->format('Y-m-d'),
+            'orderDateTo' => optional($record->order_date_to)->format('Y-m-d'),
+            'incomeDateFrom' => optional($record->income_date_from)->format('Y-m-d'),
+            'incomeDateTo' => optional($record->income_date_to)->format('Y-m-d'),
             'error' => $record->status === 'failed' ? $record->error_message : null,
         ]);
     }

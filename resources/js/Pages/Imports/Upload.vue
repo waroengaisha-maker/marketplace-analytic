@@ -11,7 +11,7 @@ import ImportStatusCard from '../../Components/Imports/ImportStatusCard.vue'
 
 type ImportStatus = 'queued' | 'processing' | 'completed' | 'failed'
 type ReportField = 'order_report' | 'income_report'
-type ImportOperation = { id: number; status: ImportStatus; orders: number; income: number; error?: string | null }
+type ImportOperation = { id: number; status: ImportStatus; orders: number; income: number; orderDateFrom?: string | null; orderDateTo?: string | null; incomeDateFrom?: string | null; incomeDateTo?: string | null; error?: string | null }
 type Flash = { success?: string; error?: string; import_operation_id?: number }
 type PageProps = { auth: { user: { id: number } }; flash?: Flash; activeOperation?: ImportOperation | null }
 

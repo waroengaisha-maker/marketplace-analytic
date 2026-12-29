@@ -13,6 +13,10 @@ type ImportOperation = {
     status: ImportStatus
     orders: number
     income: number
+    orderDateFrom?: string | null
+    orderDateTo?: string | null
+    incomeDateFrom?: string | null
+    incomeDateTo?: string | null
     error?: string | null
 }
 
@@ -374,6 +378,7 @@ const timelineSteps = computed(() => [
 ])
 
 const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisible.value)
+const formatDateRange = (from?: string | null, to?: string | null) => from && to ? `${from} – ${to}` : 'Date range unavailable'
 </script>
 
 <template>
@@ -508,6 +513,7 @@ const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisi
                         <div>
                             <p class="import-summary__label">Order</p>
                             <p class="import-summary__value">{{ props.operation.orders }}</p>
+                            <p class="text-xs text-color-secondary">{{ formatDateRange(props.operation.orderDateFrom, props.operation.orderDateTo) }}</p>
                         </div>
                     </div>
 
@@ -520,6 +526,7 @@ const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisi
                         <div>
                             <p class="import-summary__label">Income</p>
                             <p class="import-summary__value">{{ props.operation.income }}</p>
+                            <p class="text-xs text-color-secondary">{{ formatDateRange(props.operation.incomeDateFrom, props.operation.incomeDateTo) }}</p>
                         </div>
                     </div>
                 </div>
