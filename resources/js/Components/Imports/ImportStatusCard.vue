@@ -570,7 +570,6 @@ const formatDateRange = (from?: string | null, to?: string | null) => {
 
 .import-step-label--active {
     color: var(--p-primary-color);
-    animation: import-step-label-pulse 1.6s ease-in-out infinite;
 }
 
 .import-step-label--failed {
@@ -614,11 +613,6 @@ const formatDateRange = (from?: string | null, to?: string | null) => {
 :deep(.import-step--completed .import-step-label),
 :deep(.import-step--failed .import-step-label) {
     opacity: 1;
-}
-
-@keyframes import-step-label-pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.55; }
 }
 
 .import-timeline {
