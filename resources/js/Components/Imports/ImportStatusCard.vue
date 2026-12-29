@@ -310,7 +310,7 @@ const isTransferInProgress = computed(() => timelinePhase.value === 'uploaded' &
 const stepperValue = computed(() => {
     if (isOptimisticFailure.value || isUploading.value) return '1'
     if (isProcessing.value || timelinePhase.value === 'uploaded') return '2'
-    if (isTimelineFinished.value) return '3'
+    if (isTimelineFinished.value) return '2'
 
     return '1'
 })
@@ -341,11 +341,7 @@ const stepLabel = (step: number) => {
         return 'Import'
     }
 
-    if (state === 'completed') return 'Finished'
-    if (state === 'failed') return 'Failed'
-    if (state === 'active') return 'Finishing ...'
-
-    return 'Finished'
+    return 'Import'
 }
 
 const timelineSteps = computed(() => [
@@ -407,11 +403,6 @@ const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisi
                     <Step value="2" :class="`import-step--${stepVisualState(2)}`">
                         <span class="import-step-label" :class="`import-step-label--${stepVisualState(2)}`">
                             {{ stepLabel(2) }}
-                        </span>
-                    </Step>
-                    <Step value="3" :class="`import-step--${stepVisualState(3)}`">
-                        <span class="import-step-label" :class="`import-step-label--${stepVisualState(3)}`">
-                            {{ stepLabel(3) }}
                         </span>
                     </Step>
                 </StepList>
