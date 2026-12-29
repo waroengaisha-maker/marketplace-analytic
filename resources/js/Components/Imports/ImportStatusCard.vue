@@ -314,6 +314,7 @@ const stepperValue = computed(() => {
 
     return '1'
 })
+const isCompletedStep = (step: number) => !isOptimisticFailure.value && Number(stepperValue.value) > step
 
 const timelineSteps = computed(() => [
     {
@@ -367,9 +368,18 @@ const statusMessage = computed(() => {
         >
             <Stepper :value="stepperValue" linear class="mb-5 w-full">
                 <StepList>
-                    <Step value="1">Pilih file</Step>
-                    <Step value="2">Validasi</Step>
-                    <Step value="3">Import</Step>
+                    <Step value="1">
+                        <i v-if="isCompletedStep(1)" class="pi pi-check mr-1" aria-hidden="true"></i>
+                        <span v-else>1</span> Pilih file
+                    </Step>
+                    <Step value="2">
+                        <i v-if="isCompletedStep(2)" class="pi pi-check mr-1" aria-hidden="true"></i>
+                        <span v-else>2</span> Validasi
+                    </Step>
+                    <Step value="3">
+                        <i v-if="isCompletedStep(3)" class="pi pi-check mr-1" aria-hidden="true"></i>
+                        <span v-else>3</span> Import
+                    </Step>
                     <Step value="4">Selesai</Step>
                 </StepList>
             </Stepper>
