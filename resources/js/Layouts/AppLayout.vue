@@ -138,9 +138,12 @@ const navigation = computed<NavigationSection[]>(() => {
 
 const currentUrl = computed(() => page.url)
 
-const isActive = (href: string) => href === '/'
-    ? currentUrl.value === '/'
-    : currentUrl.value === href || currentUrl.value.startsWith(`${href}/`)
+const isActive = (href: string) => {
+    if (href === '/') return currentUrl.value === '/'
+    if (href === '/imports') return currentUrl.value === '/imports'
+
+    return currentUrl.value === href || currentUrl.value.startsWith(`${href}/`)
+}
 
 const toggleMenu = () => {
     if (isDesktop()) {
