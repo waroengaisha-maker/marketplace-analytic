@@ -50,14 +50,16 @@ class ImportReportsJob implements ShouldBeUnique, ShouldQueue
 
         try {
             $result = DB::transaction(function () use ($operation, $orders, $income): array {
-                return [
-                    'orders' => $operation->order_path
-                        ? $orders->import(Storage::disk('local')->path($operation->order_path), $operation->user_id)
-                        : 0,
-                    'income' => $operation->income_path
-                        ? $income->import(Storage::disk('local')->path($operation->income_path), $operation->user_id)
-                        : 0,
-                ];
+                $result = ['orders' => 0, 'income' => 0];
+                foreach ([['order', $operation->order_path, $orders], ['income', $operation->income_path, $income]] as [$file, $path, $importer]) {
+                    if (! $path) continue;
+                    $operation->update(['current_file' => $file, 'current_phase' => 'importing']);
+                    $this->broadcastStatus($operation->refresh());
+                    $result[$file === 'order' ? 'orders' : 'income'] = $importer->import(Storage::disk('local')->path($path), $operation->user_id);
+                    $operation->update(['current_phase' => 'imported']);
+                    $this->broadcastStatus($operation->refresh());
+                }
+                return $result;
             });
 
             $orderDates = $operation->order_path ? $orders->dateRange() : ['from' => null, 'to' => null];

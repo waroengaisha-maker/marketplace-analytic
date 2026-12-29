@@ -16,6 +16,7 @@ class ReportImportOperation extends Model
         'income_path',
         'error_message',
         'order_date_from', 'order_date_to', 'income_date_from', 'income_date_to',
+        'current_file', 'current_phase',
     ];
 
     protected $casts = [

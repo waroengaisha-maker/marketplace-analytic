@@ -91,6 +91,8 @@ class UploadReportsController extends Controller
             'status' => $record->status,
             'orders' => $record->orders,
             'income' => $record->income,
+            'currentFile' => $record->current_file,
+            'currentPhase' => $record->current_phase,
             'orderDateFrom' => optional($record->order_date_from)->format('Y-m-d'),
             'orderDateTo' => optional($record->order_date_to)->format('Y-m-d'),
             'incomeDateFrom' => optional($record->income_date_from)->format('Y-m-d'),
