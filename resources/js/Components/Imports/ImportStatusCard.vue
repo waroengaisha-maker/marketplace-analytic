@@ -574,6 +574,18 @@ const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisi
     opacity: 0.75;
 }
 
+:deep(.import-step--completed .p-stepper-number) {
+    border-color: var(--p-green-500) !important;
+    background: var(--p-green-500) !important;
+    color: white !important;
+    opacity: 1 !important;
+}
+
+:deep(.import-step--completed .p-stepper-header-action) {
+    color: var(--p-green-500) !important;
+    opacity: 1 !important;
+}
+
 :deep(.import-step--completed .p-step-number) {
     border-color: var(--p-green-500);
     background: var(--p-green-500);
