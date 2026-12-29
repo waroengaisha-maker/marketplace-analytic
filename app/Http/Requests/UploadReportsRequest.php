@@ -27,7 +27,7 @@ class UploadReportsRequest extends FormRequest
     {
         $validator->after(function (Validator $validator): void {
             if (! $this->hasFile('order_report') && ! $this->hasFile('income_report')) {
-                $validator->errors()->add('order_report', 'Pilih minimal satu laporan untuk diimpor.');
+                $validator->errors()->add('order_report', 'Select at least one report to upload.');
             }
         });
     }
@@ -63,7 +63,7 @@ class UploadReportsRequest extends FormRequest
                 continue;
             }
 
-            $reportLabel = $field === 'order_report' ? 'Laporan Order' : 'Laporan Income';
+            $reportLabel = $field === 'order_report' ? 'Order Report' : 'Income Report';
 
             try {
                 $reader = IOFactory::createReaderForFile($this->file($field)->getRealPath());
@@ -73,7 +73,7 @@ class UploadReportsRequest extends FormRequest
                 $sheet = $spreadsheet->getSheetByName($definition['sheet']);
 
                 if ($sheet === null) {
-                    $this->failedValidationMessage($field, "{$reportLabel}: sheet `{$definition['sheet']}` tidak ditemukan. Pastikan file yang dipilih adalah {$reportLabel}.");
+                    $this->failedValidationMessage($field, "{$reportLabel}: sheet `{$definition['sheet']}` was not found. Make sure the selected file matches the expected report format.");
                 }
 
                 $headers = array_map(
@@ -87,14 +87,14 @@ class UploadReportsRequest extends FormRequest
                 ));
                 if ($missing !== []) {
                     $missingLabels = array_map(
-                        static fn (array $alternatives): string => implode(' atau ', $alternatives),
+                        static fn (array $alternatives): string => implode(' or ', $alternatives),
                         $missing,
                     );
 
-                    $this->failedValidationMessage($field, "{$reportLabel}: kolom wajib tidak ditemukan: ".implode(', ', $missingLabels).'.');
+                    $this->failedValidationMessage($field, "{$reportLabel}: required columns were not found: ".implode(', ', $missingLabels).'.');
                 }
             } catch (Throwable) {
-                $this->failedValidationMessage($field, "{$reportLabel}: file tidak dapat dibaca sebagai laporan Excel yang valid.");
+                $this->failedValidationMessage($field, "{$reportLabel}: the file could not be read as a valid Excel report.");
             }
         }
     }
