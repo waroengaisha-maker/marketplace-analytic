@@ -30,6 +30,10 @@ cd ~/projects/marketplace-analytics
 git pull --ff-only origin development
 ```
 
+## UI Component Standard
+
+When developing the UI, always prioritize the PrimeVue 5 components already available in the project before creating custom components or animations. Use custom UI only when the requirement cannot reasonably be fulfilled with PrimeVue 5.
+
 This repository contains a Laravel application. Complete the following setup before working on the user's request.
 
 ## Prerequisites
