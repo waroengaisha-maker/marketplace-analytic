@@ -2,6 +2,9 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import Button from 'primevue/button'
 import Skeleton from 'primevue/skeleton'
+import Step from 'primevue/step'
+import StepList from 'primevue/steplist'
+import Stepper from 'primevue/stepper'
 
 type ImportStatus = 'queued' | 'processing' | 'completed' | 'failed'
 
@@ -304,6 +307,13 @@ const isOptimisticFailure = computed(() => props.operation.id === 0 && props.ope
 const isFailureOperation = computed(() => props.operation.status === 'failed')
 const isFailureDestination = computed(() => isFailed.value)
 const isTransferInProgress = computed(() => timelinePhase.value === 'uploaded' && arrowVisible.value)
+const stepperValue = computed(() => {
+    if (isOptimisticFailure.value || isUploading.value) return '2'
+    if (isProcessing.value || timelinePhase.value === 'uploaded') return '3'
+    if (isTimelineFinished.value) return '4'
+
+    return '1'
+})
 
 const timelineSteps = computed(() => [
     {
@@ -355,7 +365,16 @@ const statusMessage = computed(() => {
             aria-atomic="true"
             class="flex flex-col gap-7"
         >
-            <div ref="timelineRef" class="import-timeline">
+            <Stepper :value="stepperValue" linear class="mb-5 w-full">
+                <StepList>
+                    <Step value="1">Pilih file</Step>
+                    <Step value="2">Validasi</Step>
+                    <Step value="3">Import</Step>
+                    <Step value="4">Selesai</Step>
+                </StepList>
+            </Stepper>
+
+            <div v-if="false" ref="timelineRef" class="import-timeline">
                 <span
                     v-if="arrowVisible"
                     class="import-timeline__transfer-arrow"
