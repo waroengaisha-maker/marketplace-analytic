@@ -627,6 +627,13 @@ const statusMessage = computed(() => {
     color: white;
     background: var(--p-red-500);
 }
+.import-timeline__marker--fill-success {
+    color: white;
+    background: var(--p-green-500);
+}
+.import-timeline__marker--fill-success > i {
+    color: white;
+}
 .import-timeline__marker--fill-failed > i {
     position: relative;
     z-index: 2;
