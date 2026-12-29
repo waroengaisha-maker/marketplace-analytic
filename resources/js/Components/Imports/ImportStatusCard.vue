@@ -351,11 +351,15 @@ const timelineItems = computed(() => {
     ])
     items.push({ key: 'finished', label: 'Finished', phase: 'finished', file: null })
 
-    return items.map((item) => {
-        let state = 'pending'
-        if (props.operation.status === 'failed' && (item.file === props.operation.currentFile || item.phase === 'validating')) state = 'failed'
-        else if (props.operation.status === 'completed' || item.phase === 'imported' && item.file && item.file.toLowerCase() !== props.operation.currentFile) state = 'completed'
-        else if (item.phase === props.operation.currentPhase || item.phase === 'validating' && props.operation.status === 'queued') state = 'active'
+    const activeIndex = props.operation.status === 'completed'
+        ? items.length - 1
+        : props.operation.status === 'processing'
+            ? Math.max(0, items.findIndex((item) => item.file?.toLowerCase() === props.operation.currentFile && item.phase === props.operation.currentPhase))
+            : 0
+
+    return items.map((item, index) => {
+        let state = index < activeIndex ? 'completed' : index === activeIndex ? 'active' : 'pending'
+        if (props.operation.status === 'failed' && item.file?.toLowerCase() === props.operation.currentFile && index >= activeIndex) state = 'failed'
 
         if (item.phase === 'finished' && props.operation.status === 'completed') state = 'completed'
         return { ...item, state }
@@ -498,14 +502,6 @@ const formatDateRange = (from?: string | null, to?: string | null) => {
                 <span>{{ props.operation.error || 'Import failed to process.' }}</span>
             </div>
 
-            <div
-                v-if="isSummaryRevealed && isCompleted"
-                class="flex min-h-10 items-center justify-center gap-2 text-center text-base font-medium text-green-500"
-            >
-                <i class="pi pi-check-circle" aria-hidden="true"></i>
-                <span>Finished</span>
-            </div>
-
             <Transition name="import-summary">
                 <div
                     v-if="summaryVisible && isTimelineFinished && isCompleted"
@@ -555,12 +551,15 @@ const formatDateRange = (from?: string | null, to?: string | null) => {
 .import-progress-timeline {
     margin: 0 auto;
     width: min(100%, 28rem);
+    max-height: 18rem;
+    overflow-y: auto;
+    padding: 0.25rem 0.5rem;
 }
 
 .import-progress-marker {
     display: inline-flex;
-    width: 1.75rem;
-    height: 1.75rem;
+    width: 1.5rem;
+    height: 1.5rem;
     align-items: center;
     justify-content: center;
     border: 2px solid var(--p-surface-400);
