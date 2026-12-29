@@ -307,9 +307,9 @@ const isFailureOperation = computed(() => props.operation.status === 'failed')
 const isFailureDestination = computed(() => isFailed.value)
 const isTransferInProgress = computed(() => timelinePhase.value === 'uploaded' && arrowVisible.value)
 const stepperValue = computed(() => {
-    if (isOptimisticFailure.value || isUploading.value) return '2'
-    if (isProcessing.value || timelinePhase.value === 'uploaded') return '3'
-    if (isTimelineFinished.value) return '4'
+    if (isOptimisticFailure.value || isUploading.value) return '1'
+    if (isProcessing.value || timelinePhase.value === 'uploaded') return '2'
+    if (isTimelineFinished.value) return '3'
 
     return '1'
 })
@@ -359,17 +359,13 @@ const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisi
                 <StepList>
                     <Step value="1">
                         <i v-if="isCompletedStep(1)" class="pi pi-check mr-1" aria-hidden="true"></i>
-                        Pilih file
+                        Validasi
                     </Step>
                     <Step value="2">
                         <i v-if="isCompletedStep(2)" class="pi pi-check mr-1" aria-hidden="true"></i>
-                        Validasi
-                    </Step>
-                    <Step value="3">
-                        <i v-if="isCompletedStep(3)" class="pi pi-check mr-1" aria-hidden="true"></i>
                         Import
                     </Step>
-                    <Step value="4">Selesai</Step>
+                    <Step value="3">Selesai</Step>
                 </StepList>
             </Stepper>
 
