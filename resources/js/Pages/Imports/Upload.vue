@@ -210,8 +210,6 @@ onBeforeUnmount(() => {
         <AppAlert type="error" :message="page.props.flash?.error" />
 
         <Card>
-            <template #title>Select files</template>
-
             <template #content>
                 <div class="flex flex-col gap-5">
                     <div class="grid gap-4 md:grid-cols-2">
