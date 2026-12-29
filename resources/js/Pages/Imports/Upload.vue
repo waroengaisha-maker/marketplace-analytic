@@ -256,7 +256,8 @@ onBeforeUnmount(() => {
                 <Button
                     type="button"
                     label="Close"
-                    severity="secondary"
+                    severity="success"
+                    icon="pi pi-check"
                     @click="exportGuideVisible = false"
                 />
             </template>
