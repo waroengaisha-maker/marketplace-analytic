@@ -62,6 +62,17 @@ function handleFileChange(field: ReportField, event: Event) {
     validateFile(field, file)
 }
 
+function resetSelectedFiles() {
+    form.order_report = null
+    form.income_report = null
+    clientErrors.value.order_report = ''
+    clientErrors.value.income_report = ''
+    form.clearErrors('order_report', 'income_report')
+
+    if (orderFileInput.value) orderFileInput.value.value = ''
+    if (incomeFileInput.value) incomeFileInput.value.value = ''
+}
+
 function submit() {
     const orderValid = validateFile('order_report', form.order_report)
     const incomeValid = validateFile('income_report', form.income_report)
@@ -256,14 +267,25 @@ watch(
                     </div>
 
                     <div class="flex flex-col gap-2">
-                        <Button
-                            type="button"
-                            icon="pi pi-upload"
-                            :label="submitLabel"
-                            :loading="form.processing"
-                            :disabled="selectedCount === 0 || !!clientErrors.order_report || !!clientErrors.income_report"
-                            @click="submit"
-                        />
+                        <div class="flex flex-wrap gap-2">
+                            <Button
+                                type="button"
+                                icon="pi pi-upload"
+                                :label="submitLabel"
+                                :loading="form.processing"
+                                :disabled="selectedCount === 0 || !!clientErrors.order_report || !!clientErrors.income_report"
+                                @click="submit"
+                            />
+                            <Button
+                                type="button"
+                                icon="pi pi-refresh"
+                                label="Reset file"
+                                severity="secondary"
+                                outlined
+                                :disabled="form.processing || selectedCount === 0"
+                                @click="resetSelectedFiles"
+                            />
+                        </div>
                     </div>
                 </div>
             </template>
