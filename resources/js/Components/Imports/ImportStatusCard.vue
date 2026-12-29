@@ -22,9 +22,9 @@ const emit = defineEmits<{
 }>()
 
 const isFinished = (status: ImportStatus) => status === 'completed' || status === 'failed'
-const POINT_A_FILL_DURATION = 420
-const TRANSFER_DURATION = 900
-const FINISH_REVEAL_DELAY = 700
+const POINT_A_FILL_DURATION = 220
+const TRANSFER_DURATION = 300
+const FINISH_REVEAL_DELAY = 300
 
 type TimelinePhase = 'uploading' | 'uploaded' | 'processing' | 'completed' | 'failed'
 
@@ -558,9 +558,11 @@ const statusMessage = computed(() => {
     height: 100%;
     border-radius: inherit;
     background: var(--p-green-500);
+    transition: width 250ms ease;
 }
 .import-timeline__track-progress--failed { background: var(--p-red-500); }
 .import-timeline__transfer-arrow {
+    display: none;
     position: absolute;
     z-index: 5;
     width: 0.45rem;
