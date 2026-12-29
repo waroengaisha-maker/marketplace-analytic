@@ -31,7 +31,6 @@ const emit = defineEmits<{
 const isFinished = (status: ImportStatus) => status === 'completed' || status === 'failed'
 const POINT_A_FILL_DURATION = 220
 const TRANSFER_DURATION = 300
-const FINISH_REVEAL_DELAY = 300
 
 type TimelinePhase = 'uploading' | 'uploaded' | 'processing' | 'completed' | 'failed'
 
@@ -49,7 +48,6 @@ const arrowVisible = ref(false)
 const transferProgress = ref(0)
 
 let transferTimer: ReturnType<typeof setTimeout> | null = null
-let finishRevealTimer: ReturnType<typeof setTimeout> | null = null
 let animationFrame: number | null = null
 let fillAnimationFrame: number | null = null
 let transferOperationId: number | null = null
@@ -61,10 +59,6 @@ function clearTimers() {
     if (transferTimer) {
         clearTimeout(transferTimer)
         transferTimer = null
-    }
-    if (finishRevealTimer) {
-        clearTimeout(finishRevealTimer)
-        finishRevealTimer = null
     }
 }
 
@@ -147,10 +141,7 @@ function completeTransfer(operation: ImportOperation) {
         pointBFillActive.value = true
         pointBFillProgress.value = 1
         arrowVisible.value = false
-        finishRevealTimer = setTimeout(() => {
-            finishRevealTimer = null
-            summaryVisible.value = true
-        }, FINISH_REVEAL_DELAY)
+        summaryVisible.value = true
         return
     }
     timelinePhase.value = 'processing'
@@ -279,10 +270,7 @@ function syncTimelinePhase(operation: ImportOperation) {
     pointBFillTimelineProgress.value = 0
     arrowVisible.value = false
     animatePointBFill()
-    finishRevealTimer = setTimeout(() => {
-        finishRevealTimer = null
-        summaryVisible.value = true
-    }, FINISH_REVEAL_DELAY)
+    summaryVisible.value = true
 }
 
 watch(() => [props.operation.id, props.operation.status], () => syncTimelinePhase(props.operation), { immediate: true })
