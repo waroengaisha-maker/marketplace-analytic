@@ -378,6 +378,7 @@ const timelineSteps = computed(() => [
 ])
 
 const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisible.value)
+const isDialogVisible = ref(true)
 const formatDateRange = (from?: string | null, to?: string | null) => {
     if (!from || !to) return 'Date range unavailable'
 
@@ -394,14 +395,15 @@ const formatDateRange = (from?: string | null, to?: string | null) => {
 
 <template>
     <Dialog
-        :visible="true"
+        v-model:visible="isDialogVisible"
         modal
         :closable="false"
-        :dismissable-mask="false"
+        :dismissable-mask="isTimelineFinished"
         :close-on-escape="false"
         :draggable="false"
         :style="{ width: 'min(560px, calc(100vw - 2rem))' }"
         aria-label="Import reports"
+        @update:visible="(visible) => { if (!visible && isTimelineFinished) emit('dismiss') }"
     >
         <div
             role="status"
