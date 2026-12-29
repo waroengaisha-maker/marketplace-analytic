@@ -205,7 +205,7 @@ onUnmounted(() => {
 
                 <Link href="/" class="layout-topbar-logo" aria-label="Marketplace Analytics">
                     <span class="layout-brand-mark">M</span>
-                        <span>Marketplace Analytics Test 2</span>
+                        <span>Marketplace Analytics</span>
                 </Link>
             </div>
 
