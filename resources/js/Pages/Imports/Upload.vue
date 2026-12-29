@@ -31,6 +31,10 @@ const optimisticOperationId = 0
 const exportGuideVisible = ref(false)
 
 const selectedCount = computed(() => Number(!!form.order_report) + Number(!!form.income_report))
+const selectedFileTypes = computed(() => [
+    form.order_report ? 'Order' : null,
+    form.income_report ? 'Income' : null,
+].filter((value): value is string => value !== null))
 const isImportBusy = computed(() => form.processing || ['queued', 'processing'].includes(importStatus.value?.status ?? ''))
 const submitLabel = computed(() => {
     if (form.processing) return 'Importing...'
@@ -366,6 +370,11 @@ onBeforeUnmount(() => {
             </template>
         </Card>
 
-        <ImportStatusCard v-if="importStatus" :operation="importStatus" @dismiss="resetImportStatus" />
+        <ImportStatusCard
+            v-if="importStatus"
+            :operation="importStatus"
+            :file-types="selectedFileTypes"
+            @dismiss="resetImportStatus"
+        />
     </div>
 </template>

@@ -22,6 +22,7 @@ type ImportOperation = {
 
 const props = defineProps<{
     operation: ImportOperation
+    fileTypes?: string[]
 }>()
 
 const emit = defineEmits<{
@@ -351,11 +352,17 @@ const timelineSteps = computed(() => [
 
 const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisible.value)
 const isDialogVisible = ref(true)
+const fileDescription = computed(() => {
+    if (props.fileTypes?.length === 2) return 'Order and Income files'
+    if (props.fileTypes?.length === 1) return `${props.fileTypes[0]} file`
+
+    return 'files'
+})
 const progressMessage = computed(() => {
     if (props.operation.status === 'completed') return 'Finished'
-    if (props.operation.status === 'processing') return 'Importing ...'
+    if (props.operation.status === 'processing') return `Importing ${fileDescription.value} ...`
 
-    return 'Validating ...'
+    return `Validating ${fileDescription.value} ...`
 })
 const formatDateRange = (from?: string | null, to?: string | null) => {
     if (!from || !to) return 'Date range unavailable'
