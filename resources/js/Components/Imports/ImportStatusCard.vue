@@ -490,10 +490,10 @@ const isSummaryRevealed = computed(() => isTimelineFinished.value && summaryVisi
 
             <div
                 v-if="isSummaryRevealed && isCompleted"
-                class="flex items-center justify-center gap-2 text-center text-sm font-medium text-green-500"
+                class="flex items-center justify-center gap-2 text-center text-base font-semibold text-green-500"
             >
                 <i class="pi pi-check-circle" aria-hidden="true"></i>
-                <span>Import selesai.</span>
+                <span>Finished</span>
             </div>
 
             <Transition name="import-summary">
