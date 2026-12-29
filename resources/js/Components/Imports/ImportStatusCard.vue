@@ -2,9 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import Button from 'primevue/button'
 import Dialog from 'primevue/dialog'
-import Step from 'primevue/step'
-import StepList from 'primevue/steplist'
-import Stepper from 'primevue/stepper'
+import Timeline from 'primevue/timeline'
 
 type ImportStatus = 'queued' | 'processing' | 'completed' | 'failed'
 
@@ -300,27 +298,6 @@ const isOptimisticFailure = computed(() => props.operation.id === 0 && props.ope
 const isFailureOperation = computed(() => props.operation.status === 'failed')
 const isFailureDestination = computed(() => isFailed.value)
 const isTransferInProgress = computed(() => timelinePhase.value === 'uploaded' && arrowVisible.value)
-const stepperValue = computed(() => {
-    if (isOptimisticFailure.value || isUploading.value) return '1'
-    if (isProcessing.value || timelinePhase.value === 'uploaded') return '2'
-    if (isTimelineFinished.value) return '2'
-
-    return '1'
-})
-const stepVisualState = (step: number) => {
-    const currentStep = Number(stepperValue.value)
-
-    if (isFailed.value && step === currentStep) return 'failed'
-    if (isCompleted.value && step === currentStep) return 'completed'
-    if (step < currentStep) return 'completed'
-    if (step === currentStep) return 'active'
-
-    return 'pending'
-}
-const stepLabel = (step: number) => {
-    return step === 1 ? 'Validate' : 'Import'
-}
-
 const timelineSteps = computed(() => [
     {
         key: 'upload',
@@ -364,6 +341,26 @@ const progressMessage = computed(() => {
 
     return `Validating ${fileDescription.value} ...`
 })
+const timelineItems = computed(() => {
+    const files = props.fileTypes?.length ? props.fileTypes : ['Files']
+    const items = files.flatMap((file) => [
+        { key: `${file}-validating`, label: `Validating ${file} File`, phase: 'validating', file },
+        { key: `${file}-validated`, label: `${file} File Validated`, phase: 'validated', file },
+        { key: `${file}-importing`, label: `Importing ${file} File`, phase: 'importing', file },
+        { key: `${file}-imported`, label: `${file} File Imported`, phase: 'imported', file },
+    ])
+    items.push({ key: 'finished', label: 'Finished', phase: 'finished', file: null })
+
+    return items.map((item) => {
+        let state = 'pending'
+        if (props.operation.status === 'failed' && (item.file === props.operation.currentFile || item.phase === 'validating')) state = 'failed'
+        else if (props.operation.status === 'completed' || item.phase === 'imported' && item.file && item.file.toLowerCase() !== props.operation.currentFile) state = 'completed'
+        else if (item.phase === props.operation.currentPhase || item.phase === 'validating' && props.operation.status === 'queued') state = 'active'
+
+        if (item.phase === 'finished' && props.operation.status === 'completed') state = 'completed'
+        return { ...item, state }
+    })
+})
 const formatDateRange = (from?: string | null, to?: string | null) => {
     if (!from || !to) return 'Date range unavailable'
 
@@ -396,20 +393,19 @@ const formatDateRange = (from?: string | null, to?: string | null) => {
             aria-atomic="true"
             class="flex flex-col gap-5"
         >
-            <Stepper :value="stepperValue" linear class="mb-5 w-full">
-                <StepList>
-                    <Step value="1" :class="`import-step--${stepVisualState(1)}`">
-                        <span class="import-step-label" :class="`import-step-label--${stepVisualState(1)}`">
-                            {{ stepLabel(1) }}
-                        </span>
-                    </Step>
-                    <Step value="2" :class="`import-step--${stepVisualState(2)}`">
-                        <span class="import-step-label" :class="`import-step-label--${stepVisualState(2)}`">
-                            {{ stepLabel(2) }}
-                        </span>
-                    </Step>
-                </StepList>
-            </Stepper>
+            <Timeline :value="timelineItems" align="left" class="import-progress-timeline">
+                <template #marker="{ item }">
+                    <span class="import-progress-marker" :class="`import-progress-marker--${item.state}`">
+                        <i v-if="item.state === 'active'" class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+                        <i v-else-if="item.state === 'completed'" class="pi pi-check" aria-hidden="true"></i>
+                        <i v-else-if="item.state === 'failed'" class="pi pi-times" aria-hidden="true"></i>
+                        <span v-else class="import-progress-marker__number">•</span>
+                    </span>
+                </template>
+                <template #content="{ item }">
+                    <span class="import-progress-label" :class="`import-progress-label--${item.state}`">{{ item.label }}</span>
+                </template>
+            </Timeline>
 
             <div
                 v-if="!isSummaryRevealed && !isFailed"
@@ -556,6 +552,50 @@ const formatDateRange = (from?: string | null, to?: string | null) => {
 </template>
 
 <style scoped>
+.import-progress-timeline {
+    margin: 0 auto;
+    width: min(100%, 28rem);
+}
+
+.import-progress-marker {
+    display: inline-flex;
+    width: 1.75rem;
+    height: 1.75rem;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--p-surface-400);
+    border-radius: 9999px;
+    background: var(--p-content-background);
+    color: var(--p-text-muted-color);
+    font-size: 0.75rem;
+}
+
+.import-progress-marker--active,
+.import-progress-marker--completed {
+    border-color: var(--p-green-500);
+    background: var(--p-green-500);
+    color: white;
+}
+
+.import-progress-marker--failed {
+    border-color: var(--p-red-500);
+    background: var(--p-red-500);
+    color: white;
+}
+
+.import-progress-label {
+    color: var(--p-text-muted-color);
+    font-size: 0.875rem;
+}
+
+.import-progress-label--active,
+.import-progress-label--completed {
+    color: var(--p-green-500);
+    font-weight: 500;
+}
+
+.import-progress-label--failed { color: var(--p-red-500); font-weight: 500; }
+
 .import-status-card {
     width: 100%;
     border: 1px solid var(--p-surface-200);
