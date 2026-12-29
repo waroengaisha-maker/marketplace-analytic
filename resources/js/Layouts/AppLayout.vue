@@ -53,8 +53,8 @@ const navigation = computed<NavigationSection[]>(() => {
             {
                 label: 'Access Control',
                 items: [
-                    { name: 'Kelola Admin', href: '/admin/admins', icon: 'pi pi-fw pi-shield' },
-                    { name: 'Kelola Akses User', href: '/admin/users', icon: 'pi pi-fw pi-users' },
+                    { name: 'Admins', href: '/admin/admins', icon: 'pi pi-fw pi-shield' },
+                    { name: 'User Access', href: '/admin/users', icon: 'pi pi-fw pi-users' },
                 ],
             },
             {
@@ -130,7 +130,7 @@ const navigation = computed<NavigationSection[]>(() => {
             label: 'Settings',
             items: [
                 { name: 'Shop', href: '/settings/shop', icon: 'pi pi-fw pi-cog' },
-                { name: 'Akun & Langganan', href: '/account/subscription', icon: 'pi pi-fw pi-credit-card' },
+                { name: 'Account & Subscription', href: '/account/subscription', icon: 'pi pi-fw pi-credit-card' },
             ],
         },
     ]

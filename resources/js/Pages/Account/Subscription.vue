@@ -34,12 +34,12 @@ const statusLabel = (value: string) => value.replaceAll('_', ' ')
 </script>
 
 <template>
-    <Head title="Akun & Langganan" />
+    <Head title="Account & Subscription" />
 
     <div class="flex w-full min-w-0 flex-col gap-6">
         <PageHeader
             section="Account"
-            title="Akun & Langganan"
+            title="Account & Subscription"
             description="Informasi akun, masa trial, subscription, dan pembayaran."
         />
 

@@ -108,12 +108,12 @@ const roleSeverity = (role: string) => role === 'super_admin' ? 'danger' : role 
 </script>
 
 <template>
-    <Head title="Kelola Admin" />
+    <Head title="Admins" />
     <div class="flex flex-col gap-6">
         <PageHeader
             section="Administration"
-            title="Kelola Admin"
-            description="Kelola akun admin aplikasi dan ubah aksesnya menjadi user aplikasi."
+            title="Admins"
+            description="Manage application administrator accounts and their access."
         />
         <FeedbackMessage v-if="validationError()" class="mb-4" severity="error" :message="validationError()" />
         <Card class="[&_.p-card-body]:p-4">

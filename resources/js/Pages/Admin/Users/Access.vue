@@ -135,11 +135,11 @@ const formatDate = (value: string | null) => value ? new Intl.DateTimeFormat('id
 </script>
 
 <template>
-    <Head title="Kelola Akses User" />
+    <Head title="User Access" />
     <div class="flex flex-col gap-6">
         <PageHeader
             section="Administration"
-            title="Kelola Akses User Aplikasi"
+            title="User Access"
             description="Aktifkan, atur trial, atau suspend akun pengguna aplikasi."
         />
         <FeedbackMessage v-if="validationError()" class="mb-4" severity="error" :message="validationError()" />

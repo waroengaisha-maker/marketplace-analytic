@@ -200,11 +200,11 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <Head title="Import Files" />
+    <Head title="Files" />
     <div class="flex w-full min-w-0 flex-col gap-6" :aria-busy="isImportBusy">
         <PageHeader
             section="Imports"
-            title="Import Files"
+            title="Files"
         />
         <AppAlert type="error" :message="page.props.flash?.error" />
 
